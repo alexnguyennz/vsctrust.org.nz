@@ -1,14 +1,15 @@
-$$---
+---
 import { Image } from "astro:assets";
 import { Navigation } from "./Navigation";
 import { MobileSheet } from "./MobileSheet";
 import logo from "@/assets/img/logo/vsct-logo-new.png";
 const pathname = new URL(Astro.request.url).pathname;
 const isTake10 = pathname === "/take10/";
+const isHome = pathname === "/";
 ---
 <header
   id="site-header"
-  class:list={["absolute top-0 left-0 z-30 w-full transition", isTake10 ? "site-header--light bg-white/10" : "bg-transparent"]}
+  class:list={["absolute top-0 left-0 z-30 w-full transition", isTake10 ? "site-header--light bg-white/10" : isHome ? "site-header--light site-header--home" : "bg-transparent"]}
   transition:animate="none"
 >
   <div
@@ -166,6 +167,21 @@ const isTake10 = pathname === "/take10/";
     }
     #site-header.site-header--light .header-logo {
       filter: brightness(0) invert(1);
+    }
+  }
+
+  /* ========================================
+     HOME PAGE ONLY — fully transparent header
+     over the background video (white logo + links)
+     ======================================== */
+  #site-header.site-header--home,
+  #site-header.site-header--light.site-header--home {
+    background: transparent !important;
+    backdrop-filter: none;
+  }
+  @media (max-width: 1023px) {
+    #site-header.site-header--light.site-header--home {
+      background: transparent !important;
     }
   }
 
