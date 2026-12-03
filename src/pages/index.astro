@@ -34,12 +34,19 @@ const { Content } = await render(entry);
 
     <div class="relative mx-auto max-w-[1500px] overflow-hidden rounded-[28px]">
 
-      <!-- MAIN IMAGE -->
-      <img
-        src={take10Photo.src}
-        alt="Home banner"
-        class="h-[76vh] min-h-[540px] w-full object-cover"
-      />
+      <!-- MAIN BACKGROUND VIDEO (the photo shows while the video loads) -->
+      <video
+        class="hero-video h-[76vh] min-h-[540px] w-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="/video/hero-poster.jpg"
+        aria-label="Take 10 volunteers supporting people on a night out in Wellington"
+      >
+        <source src="/video/hero.mp4" type="video/mp4" />
+      </video>
 
       <!-- SUBTLE DARK OVERLAY FOR TEXT CONTRAST -->
       <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent"></div>
