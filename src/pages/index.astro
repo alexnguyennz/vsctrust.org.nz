@@ -152,14 +152,14 @@ const { Content } = await render(entry);
       margin: 0;
     }
 
-    /* Safer nights / Stronger communities / Brighter tomorrows (bottom left) */
+    /* Safer nights / Stronger communities / Brighter tomorrows (bottom left)
+       Same style as "Small actions, big change." */
     .hero-tagline {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      font-size: 0.72rem;
-      line-height: 1.6;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 1.15;
       text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
     }
 
@@ -175,7 +175,7 @@ const { Content } = await render(entry);
 
     @media (min-width: 640px) {
       .hero-tagline {
-        font-size: 0.8rem;
+        font-size: 1.45rem;
       }
 
       .hero-quote {
