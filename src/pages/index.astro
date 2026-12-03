@@ -54,45 +54,25 @@ const { Content } = await render(entry);
       <!-- SOFT DARK SHADE AT THE TOP SO THE WHITE MENU STAYS READABLE -->
       <div class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/55 to-transparent"></div>
 
-      <!-- TOP RIGHT TAGLINE -->
-      <div class="hero-tagline absolute right-8 top-36 flex flex-col items-end gap-1 text-right text-white sm:right-12 sm:top-40 lg:top-48">
-        <p>Safer nights</p>
-        <p>Stronger communities</p>
-        <p class="relative inline-block pb-2">
-          Brighter tomorrows
-          <span class="absolute bottom-0 right-0 h-px w-full bg-white/70"></span>
-        </p>
-      </div>
+      <!-- SOFT CENTER SHADE SO THE TITLE STAYS READABLE -->
+      <div class="hero-center-shade pointer-events-none absolute inset-0"></div>
 
-      <!-- BOTTOM RIGHT QUOTE -->
-      <div class="hero-quote absolute bottom-8 right-8 text-right text-white sm:bottom-10 sm:right-12">
-        <p>&ldquo;Small actions,</p>
-        <p class="relative inline-block pb-2">
-          big change.&rdquo;
-          <span class="absolute bottom-0 right-0 h-px w-full bg-white/70"></span>
-        </p>
-      </div>
+      <!-- MAIN CONTENT (CENTERED) -->
+      <div class="absolute inset-0 flex items-center justify-center px-6 pt-16 text-center">
+        <div class="max-w-5xl">
 
-      <!-- MAIN CONTENT -->
-      <div class="absolute inset-0 flex items-center">
-
-        <div class="max-w-xl px-8 sm:px-12 lg:px-16">
-
-          <h1 class="hero-heading text-3xl leading-[1.15] text-white sm:text-4xl lg:text-5xl">
+          <h1 class="hero-title text-white">
             Supporting people,
-            <br />
-            <span class="italic">strengthening communities</span>
+            <span>strengthening communities.</span>
           </h1>
 
-          <p class="mt-5 text-lg text-white/90 sm:text-xl">
-            Working together for a better tomorrow
-          </p>
+          <p class="hero-sub">Working together for a better tomorrow</p>
 
-          <div class="mt-8 flex flex-wrap items-center gap-4">
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
 
             <a
               href="/take10/"
-              class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-7 py-3.5 text-base font-semibold text-white transition hover:bg-orange-600"
+              class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600"
             >
               Take 10
               <span class="transition-transform group-hover:translate-x-1">&rsaquo;</span>
@@ -100,22 +80,34 @@ const { Content } = await render(entry);
 
             <a
               href="/dosomegood/"
-              class="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 transition hover:bg-gray-100"
+              class="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 transition hover:bg-gray-100"
             >
               <Image
                 src={doSomeGoodLogo}
                 width={110}
                 height={36}
                 alt="Do Some Good"
-                class="h-7 w-auto object-contain"
+                class="h-5 w-auto object-contain"
               />
-              <span class="text-base font-semibold text-gray-800 transition-transform group-hover:translate-x-1">&rsaquo;</span>
+              <span class="text-sm font-semibold text-gray-800 transition-transform group-hover:translate-x-1">&rsaquo;</span>
             </a>
 
           </div>
 
         </div>
+      </div>
 
+      <!-- BOTTOM LEFT TAGLINE -->
+      <div class="hero-tagline absolute bottom-8 left-6 text-left text-white sm:bottom-10 sm:left-12">
+        <p>Safer nights</p>
+        <p>Stronger communities</p>
+        <p>Brighter tomorrows</p>
+      </div>
+
+      <!-- BOTTOM RIGHT QUOTE -->
+      <div class="hero-quote absolute bottom-8 right-6 hidden text-right text-white sm:bottom-10 sm:right-12 sm:block">
+        <p>&ldquo;Small actions,</p>
+        <p>big change.&rdquo;</p>
       </div>
 
     </div>
@@ -123,46 +115,71 @@ const { Content } = await render(entry);
   </section>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 
-    .hero-heading {
-      font-family: 'Playfair Display', Georgia, serif;
+    /* Soft dark glow behind the centered title */
+    .hero-center-shade {
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.12) 45%, transparent 70%);
     }
 
-    /* Remove the default paragraph spacing between the lines */
+    /* "Supporting people, strengthening communities." */
+    .hero-title {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.4rem, 5.6vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: 0.01em;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-title span {
+      display: block;
+      font-style: italic;
+    }
+
+    /* "Working together for a better tomorrow" */
+    .hero-sub {
+      margin: 16px 0 0;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+    }
+
     .hero-tagline p,
     .hero-quote p {
       margin: 0;
     }
 
-    /* Safer nights / Stronger communities / Brighter tomorrows */
+    /* Safer nights / Stronger communities / Brighter tomorrows (bottom left) */
     .hero-tagline {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.24em;
-      font-size: 0.9rem;
-      line-height: 1.2;
-      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.22em;
+      font-size: 0.72rem;
+      line-height: 1.6;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
     }
 
-    /* "Small actions, big change." */
+    /* "Small actions, big change." (bottom right) */
     .hero-quote {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      font-size: 1.6rem;
-      line-height: 1.1;
-      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
     }
 
     @media (min-width: 640px) {
       .hero-tagline {
-        font-size: 1.05rem;
+        font-size: 0.8rem;
       }
 
       .hero-quote {
-        font-size: 2.1rem;
+        font-size: 1.45rem;
       }
     }
   </style>
