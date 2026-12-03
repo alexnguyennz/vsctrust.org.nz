@@ -30,13 +30,13 @@ const { Content } = await render(entry);
   <LocalHeroPopup />
 
   <!-- HERO -->
-  <section class="relative w-full bg-white pt-28 sm:pt-32 lg:pt-36">
+  <section class="relative w-full">
 
     <div class="relative w-full overflow-hidden">
 
       <!-- MAIN BACKGROUND VIDEO (the photo shows while the video loads) -->
       <video
-        class="hero-video block h-[calc(100svh-7rem)] min-h-[480px] w-full object-cover sm:h-[calc(100svh-8rem)] lg:h-[calc(100svh-9rem)]"
+        class="hero-video block h-[100svh] min-h-[560px] w-full object-cover"
         autoplay
         muted
         loop
@@ -51,8 +51,11 @@ const { Content } = await render(entry);
       <!-- SUBTLE DARK OVERLAY FOR TEXT CONTRAST -->
       <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent"></div>
 
+      <!-- SOFT DARK SHADE AT THE TOP SO THE WHITE MENU STAYS READABLE -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/55 to-transparent"></div>
+
       <!-- TOP RIGHT TAGLINE -->
-      <div class="hero-tagline absolute right-8 top-8 flex flex-col items-end gap-1 text-right text-white sm:right-12 sm:top-10">
+      <div class="hero-tagline absolute right-8 top-36 flex flex-col items-end gap-1 text-right text-white sm:right-12 sm:top-40 lg:top-48">
         <p>Safer nights</p>
         <p>Stronger communities</p>
         <p class="relative inline-block pb-2">
