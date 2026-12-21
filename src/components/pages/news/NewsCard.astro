@@ -17,18 +17,18 @@ const { post } = Astro.props;
   >
     <Image
       src={post.data.image}
-      width={325}
+      width={650}
       alt={post.data.title}
       transition:name={`news-image-${post.id}`}
-      class="mx-auto aspect-[4/3] w-full rounded-3xl object-cover shadow-lg sm:w-auto"
+      class="mx-auto aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
     />
   </a>
 
   <div class="mt-0 flex flex-1 flex-col text-center">
-    <h2 class="mb-0 line-clamp-1 text-base font-semibold">
+    <h3 class="mb-1 mt-3 line-clamp-2 text-base font-semibold leading-snug">
       <a href={`/news/${post.id}/`}>{post.data.title}</a>
-    </h2>
-    <h3 class="mt-auto text-sm">
+    </h3>
+    <p class="mt-auto text-sm text-gray-600">
       {
         new Date(post.data.date).toLocaleDateString("en-NZ", {
           year: "numeric",
@@ -36,6 +36,7 @@ const { post } = Astro.props;
           day: "numeric",
         })
       }
-    </h3>
+    </p>
   </div>
 </article>
+
