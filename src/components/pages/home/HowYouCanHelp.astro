@@ -1,51 +1,56 @@
 ---
-import { Image } from "astro:assets";
-
 import Section from "@/components/layouts/section.astro";
 import H2 from "@/components/headings/h2.astro";
+
+const ways = [
+  {
+    href: "/support-us/",
+    icon: `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/><path d="M12 6L8.707 9.293a1 1 0 0 0 0 1.414l.543.543c.69.69 1.81.69 2.5 0l1-1a3.18 3.18 0 0 1 4.5 0l2.25 2.25m-7 3l2 2M15 13l2 2"/></g>`,
+    title: "Make a donation",
+    text: "Every gift helps keep Take 10 and Do Some Good running for our community.",
+    cta: "Donate",
+  },
+  {
+    href: "/volunteer/",
+    icon: `<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/>`,
+    title: "Become a volunteer",
+    text: "Join our friendly crew on a night out at Take 10, or at a school with Do Some Good.",
+    cta: "Volunteer",
+  },
+  {
+    href: "/sponsor-a-school/",
+    icon: `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 9L12 5L2 9l10 4zv6"/><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/></g>`,
+    title: "Sponsor a school",
+    text: "Help us bring fresh, healthy kai to tamariki and their whƒÅnau at a local school.",
+    cta: "Sponsor a school",
+  },
+];
 ---
 
 <Section>
   <H2>How you can help</H2>
-  <div
-    class="flex flex-col flex-wrap justify-center gap-6 sm:flex-row lg:gap-12"
-  >
-    <a href="/support-us/">
-      <Image
-        src={import("@/assets/img/home/donate.png")}
-        width="48"
-        height="48"
-        alt=""
-        class="mx-auto size-10 lg:size-14"
-        transition:name="donate"
-      />
-      <h3 class="mt-1.5 text-center text-lg font-semibold">Make a donation</h3>
-    </a>
+  <p class="mx-auto mb-10 max-w-xl text-center text-gray-600">
+    There are lots of ways to be part of what we do.
+  </p>
 
-    <a href="/volunteer/">
-      <Image
-        src={import("@/assets/img/home/volunteer.png")}
-        width="48"
-        height="48"
-        alt=""
-        class="mx-auto size-10 lg:size-14"
-        transition:name="volunteer"
-      />
-      <h3 class="mt-1.5 text-center text-lg font-semibold">
-        Become a volunteer
-      </h3>
-    </a>
-
-    <a href="/sponsor-a-school/">
-      <Image
-        src={import("@/assets/img/home/sponsor.png")}
-        width="48"
-        height="48"
-        alt=""
-        class="mx-auto size-10 lg:size-14"
-        transition:name="sponsor"
-      />
-      <h3 class="mt-1.5 text-center text-lg font-semibold">Sponsor a school</h3>
-    </a>
+  <div class="grid gap-6 md:grid-cols-3">
+    {
+      ways.map((way) => (
+        <a
+          href={way.href}
+          class="group flex flex-col rounded-3xl border border-gray-100 bg-gray-50 p-8 transition hover:-translate-y-1 hover:border-orange-200 hover:bg-orange-50/60"
+        >
+          <span class="flex size-14 items-center justify-center rounded-full bg-orange-500 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-7" aria-hidden="true" set:html={way.icon} />
+          </span>
+          <h3 class="mt-6 text-xl font-bold text-gray-900">{way.title}</h3>
+          <p class="mt-2 flex-1 leading-relaxed text-gray-600">{way.text}</p>
+          <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-orange-600">
+            {way.cta}
+            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+      ))
+    }
   </div>
 </Section>
