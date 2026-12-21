@@ -16,13 +16,13 @@ const isHome = pathname === "/";
     class="mx-auto flex items-center justify-between gap-4 px-5 py-2 lg:container lg:max-w-7xl"
   >
     <!-- LOGO -->
-    <a href="/" aria-label="Home page" rel="prefetch" class="shrink-0">
+    <a href="/" aria-label="Home page" rel="prefetch" class="min-w-0 shrink">
       <Image
         src={logo}
         width="370"
         height="70"
         alt="Vulnerable Support Charitable Trust logo"
-        class="header-logo h-auto w-[220px] sm:w-[260px] lg:w-[245px] xl:w-[270px] 2xl:w-[330px]"
+        class="header-logo h-auto w-[180px] min-[400px]:w-[220px] sm:w-[260px] lg:w-[245px] xl:w-[270px] 2xl:w-[330px]"
         fetchpriority="high"
         loading="eager"
       />
@@ -34,10 +34,10 @@ const isHome = pathname === "/";
     </div>
 
     <!-- MOBILE / TABLETTE : bouton don toujours visible + menu -->
-    <div class="flex items-center gap-3 lg:hidden">
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
       <a
         href="/support-us/"
-        class="header-donate-mobile rounded-full px-5 py-2.5 text-sm font-bold uppercase tracking-wide no-underline"
+        class="header-donate-mobile rounded-full px-4 py-2 text-xs sm:px-5 sm:py-2.5 sm:text-sm font-bold uppercase tracking-wide no-underline"
       >
         Donate
       </a>
@@ -60,7 +60,7 @@ const isHome = pathname === "/";
   #site-header nav button:hover {
     color: #171717 !important;
   }
-  /* BOUTON VOLUNTEER — orange, texte blanc */
+  /* BOUTON VOLUNTEER ‚Äî orange, texte blanc */
   #site-header nav a.site-header-cta[href="/volunteer/"] {
     background-color: #f47b20 !important;
     color: #ffffff !important;
@@ -69,7 +69,7 @@ const isHome = pathname === "/";
     background-color: #f47b20 !important;
     color: #ffffff !important;
   }
-  /* BOUTON DONATION — noir, texte blanc */
+  /* BOUTON DONATION ‚Äî noir, texte blanc */
   #site-header nav a.site-header-cta[href="/support-us/"] {
     background-color: #171717 !important;
     color: #ffffff !important;
@@ -89,9 +89,9 @@ const isHome = pathname === "/";
   }
 
   /* ========================================
-     PETITS PORTABLES (1024px à 1279px)
+     PETITS PORTABLES (1024px √† 1279px)
      Menu compact pour que les deux ronds
-     tiennent toujours à l'écran
+     tiennent toujours √† l'√©cran
      ======================================== */
   @media (min-width: 1024px) and (max-width: 1279px) {
     #site-header nav a:not(.site-header-cta),
@@ -110,7 +110,7 @@ const isHome = pathname === "/";
   }
 
   /* ========================================
-     PORTABLES MOYENS (1280px à 1535px)
+     PORTABLES MOYENS (1280px √† 1535px)
      ======================================== */
   @media (min-width: 1280px) and (max-width: 1535px) {
     #site-header nav a:not(.site-header-cta),
@@ -136,7 +136,7 @@ const isHome = pathname === "/";
   }
 
   /* ========================================
-     TAKE 10 PAGE ONLY — light header
+     TAKE 10 PAGE ONLY ‚Äî light header
      ======================================== */
   #site-header.site-header--light {
     background: rgba(255, 255, 255, 0.12) !important;
@@ -171,7 +171,7 @@ const isHome = pathname === "/";
   }
 
   /* ========================================
-     HOME PAGE ONLY — fully transparent header
+     HOME PAGE ONLY ‚Äî fully transparent header
      over the background video (white logo + links)
      ======================================== */
   #site-header.site-header--home,
@@ -186,7 +186,7 @@ const isHome = pathname === "/";
   }
 
   /* ========================================
-     DROPDOWN PANEL — always dark text,
+     DROPDOWN PANEL ‚Äî always dark text,
      even when the header itself is light,
      because the panel background is white.
      ======================================== */
