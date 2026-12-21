@@ -380,6 +380,7 @@ const letterSrc = "/img/local-hero/letter.jpg";
 
 <script>
   const STORAGE_KEY = "vsct-local-hero-popup-seen";
+  const SHOW_UNTIL = "2027-02-01";
 
   function initLocalHeroPopup() {
     const popup = document.getElementById("local-hero-popup");
@@ -387,10 +388,13 @@ const letterSrc = "/img/local-hero/letter.jpg";
     const card = popup.querySelector(".lh-card") as HTMLElement | null;
     if (!card) return;
 
-    // Show once per visit (browser session)
+    // Stop showing the pop-up after this date (change it or remove this line to keep it longer)
+    if (Date.now() > new Date(SHOW_UNTIL).getTime()) return;
+
+    // Show it only once per person (remembered on their device)
     let alreadySeen = false;
     try {
-      alreadySeen = sessionStorage.getItem(STORAGE_KEY) === "1";
+      alreadySeen = localStorage.getItem(STORAGE_KEY) === "1";
     } catch (e) {}
     if (alreadySeen) return;
 
@@ -405,7 +409,7 @@ const letterSrc = "/img/local-hero/letter.jpg";
       requestAnimationFrame(() => popup.classList.add("is-visible"));
       document.body.style.overflow = "hidden";
       try {
-        sessionStorage.setItem(STORAGE_KEY, "1");
+        localStorage.setItem(STORAGE_KEY, "1");
       } catch (e) {}
     };
 
