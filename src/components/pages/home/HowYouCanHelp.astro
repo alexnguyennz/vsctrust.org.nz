@@ -12,7 +12,7 @@ const ways = [
   },
   {
     href: "/volunteer/",
-    icon: `<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/>`,
+    icon: `<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.870a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/>`,
     title: "Become a volunteer",
     text: "Join our friendly crew on a night out at Take 10, or at a school with Do Some Good.",
     cta: "Volunteer",
@@ -21,7 +21,7 @@ const ways = [
     href: "/sponsor-a-school/",
     icon: `<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M22 9L12 5L2 9l10 4zv6"/><path d="M6 10.6V16a6 3 0 0 0 12 0v-5.4"/></g>`,
     title: "Sponsor a school",
-    text: "Help us bring fresh, healthy kai to tamariki and their whƒÅnau at a local school.",
+    text: "Help us bring fresh, healthy kai to tamariki and their wh\u0101nau at a local school.",
     cta: "Sponsor a school",
   },
 ];
@@ -38,7 +38,7 @@ const ways = [
       ways.map((way) => (
         <a
           href={way.href}
-          class="group flex flex-col rounded-3xl border border-gray-100 bg-gray-50 p-8 transition hover:-translate-y-1 hover:border-orange-200 hover:bg-orange-50/60"
+          class="group flex flex-col rounded-3xl border border-gray-100 bg-gray-50 p-8 no-underline transition hover:-translate-y-1 hover:border-orange-200 hover:bg-orange-50/60 hover:no-underline"
         >
           <span class="flex size-14 items-center justify-center rounded-full bg-orange-500 text-white">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="size-7" aria-hidden="true" set:html={way.icon} />
