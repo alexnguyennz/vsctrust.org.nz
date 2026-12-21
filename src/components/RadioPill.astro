@@ -218,11 +218,10 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
 <script>
   const DISMISS_KEY = "vsct-radio-pill-dismissed";
 
-  // Closed = hidden for the rest of this visit only.
-  // It comes back the next time someone visits the site.
+  // Closed = stays hidden on this device (it doesn't come back on every visit).
   function isDismissed() {
     try {
-      return sessionStorage.getItem(DISMISS_KEY) === "1";
+      return localStorage.getItem(DISMISS_KEY) === "1";
     } catch (e) {
       return false;
     }
@@ -247,13 +246,18 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
       window.removeEventListener("scroll", onScroll);
     };
 
+    // On pages with the big radio banner (home page), only show the small
+    // player once the banner has been scrolled past, so they never show together.
+    const banner = document.querySelector(".radio-wrap");
     const onScroll = () => {
-      if (window.scrollY > 300) show();
+      if (banner) {
+        if (banner.getBoundingClientRect().bottom < 0) show();
+      } else if (window.scrollY > 300) {
+        show();
+      }
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Also appear after a few seconds, even without scrolling
-    setTimeout(show, 6000);
 
     pill.querySelector("[data-rp-close]")?.addEventListener("click", () => {
       pill.classList.remove("is-visible");
@@ -261,7 +265,7 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
         pill.hidden = true;
       }, 400);
       try {
-        sessionStorage.setItem(DISMISS_KEY, "1");
+        localStorage.setItem(DISMISS_KEY, "1");
       } catch (e) {}
     });
   }
