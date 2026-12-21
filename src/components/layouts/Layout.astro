@@ -9,9 +9,23 @@ import RadioPill from "@/components/RadioPill.astro";
 
 interface Props {
   title: string;
+  description?: string;
+  image?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Vulnerable Support Charitable Trust is a Wellington charity running Take 10, a late-night safe space in Wellington and Auckland, and Do Some Good, a food programme for local schools.",
+  image = "/img/og-image.jpg",
+} = Astro.props;
+
+const pageTitle =
+  title === "Home"
+    ? "Vulnerable Support Charitable Trust | Take 10 & Do Some Good"
+    : `${title} - Vulnerable Support Charitable Trust`;
+const siteUrl = Astro.site ?? new URL("https://vsctrust.org.nz");
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const imageUrl = new URL(image, siteUrl).href;
 
 const isVolunteerPage = title === "Volunteer";
 ---
@@ -19,12 +33,21 @@ const isVolunteerPage = title === "Volunteer";
 <!doctype html>
 <html lang="en">
   <head>
-    <title>{title} - Vulnerable Support Charitable Trust</title>
+    <title>{pageTitle}</title>
     <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="We are a registered charity keen on improving the well being of Wellington and Auckland's most vulnerable people."
-    />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+
+    <!-- Preview shown when the site is shared (Facebook, WhatsApp, messages...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vulnerable Support Charitable Trust" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="keywords"
       content="charity, wellington, auckland, trust, take10, nz, new zealand"
