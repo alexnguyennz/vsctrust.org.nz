@@ -1,8 +1,9 @@
 ---
 import Layout from "@/components/layouts/Layout.astro";
+import RadioFeature from "@/components/pages/home/RadioFeature.astro";
 ---
 
-<Layout title="Take 10">
+<Layout title="Take 10" description="Take 10 is a free, late-night safe space on Fridays and Saturdays from 10pm to 3am in Wellington and Auckland, with water, first aid, phone charging and a place to rest.">
 <div class="take10-page">
 
   <!-- HERO -->
@@ -10,7 +11,7 @@ import Layout from "@/components/layouts/Layout.astro";
     <div class="hero-image" style="background-image: url('/img/news/take10/take10-hero.jpg');">
       <div class="hero-overlay">
         <div class="hero-content">
-          <span class="hero-badge">🌙 Every Friday &amp; Saturday night</span>
+          <span class="hero-badge">Every Friday &amp; Saturday night</span>
           <p class="eyebrow">VULNERABLE SUPPORT CHARITABLE TRUST</p>
           <h1>Take 10</h1>
           <p class="hero-tagline">
@@ -18,8 +19,6 @@ import Layout from "@/components/layouts/Layout.astro";
           </p>
         </div>
       </div>
-      <div class="hero-side-fade"></div>
-      <div class="hero-top-shade"></div>
     </div>
   </section>
 
@@ -52,29 +51,55 @@ import Layout from "@/components/layouts/Layout.astro";
       <div class="stats-grid">
 
         <div class="stat-item">
-          <p class="stat-icon">🙌</p>
-          <p class="stat-number">2,000+</p>
-          <p class="stat-label">People supported every weekend</p>
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg></p>
+          <p class="stat-number">Trained</p>
+          <p class="stat-label">Volunteers on every shift</p>
         </div>
 
         <div class="stat-item">
-          <p class="stat-icon">🌙</p>
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></svg></p>
           <p class="stat-number">Fri &amp; Sat</p>
           <p class="stat-label">10pm to 3am</p>
         </div>
 
         <div class="stat-item">
-          <p class="stat-icon">📍</p>
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg></p>
           <p class="stat-number">2</p>
           <p class="stat-label">Cities: Wellington &amp; Auckland</p>
         </div>
 
         <div class="stat-item">
-          <p class="stat-icon">💛</p>
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></svg></p>
           <p class="stat-number">100%</p>
           <p class="stat-label">Free, safe &amp; non-judgemental</p>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FIND US -->
+  <section class="find-us" aria-labelledby="find-us-title">
+    <h2 id="find-us-title" class="sr-only">Where to find us</h2>
+    <div class="find-grid">
+      <div class="find-card">
+        <span class="find-icon"><svg class="find-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg></span>
+        <div>
+          <p class="find-city">Wellington</p>
+          <p class="find-place">Corner of Courtenay Place &amp; Taranaki Street</p>
+          <p class="find-time">Fri &amp; Sat &middot; 10pm&ndash;3am</p>
+          <a class="find-link" href="https://www.google.com/maps/search/?api=1&amp;query=Courtenay+Place+and+Taranaki+Street+Wellington" target="_blank" rel="noopener noreferrer">Get directions &rarr;</a>
+        </div>
+      </div>
+      <div class="find-card">
+        <span class="find-icon"><svg class="find-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg></span>
+        <div>
+          <p class="find-city">Auckland</p>
+          <p class="find-place">Te Wharekura, Quay Street</p>
+          <p class="find-time">Fri &amp; Sat &middot; 10pm&ndash;3am</p>
+          <a class="find-link" href="https://www.google.com/maps/search/?api=1&amp;query=Te+Wharekura+Quay+Street+Auckland" target="_blank" rel="noopener noreferrer">Get directions &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -144,11 +169,27 @@ import Layout from "@/components/layouts/Layout.astro";
         </figcaption>
       </figure>
 
+      <figure class="help-card help-full">
+        <div class="help-image">
+          <img src="/img/take10/help-rest.jpg" alt="People relaxing on beanbags in the Take 10 rest area, one of them on her phone" loading="lazy" />
+        </div>
+        <figcaption>
+          <h3>Phone charging &amp; a place to rest</h3>
+          <p>Charge your phone so you can get home safely, and take a seat in our rest area while you wait for your ride or your mates.</p>
+        </figcaption>
+      </figure>
+
     </div>
 
     <p class="help-note">Scenes recreated by our Take 10 team.</p>
 
   </section>
+
+
+  <!-- RADIO -->
+  <div class="radio-slot">
+    <RadioFeature compact />
+  </div>
 
 
   <!-- CHOOSE YOUR TAKE 10 -->
@@ -181,7 +222,7 @@ import Layout from "@/components/layouts/Layout.astro";
           </p>
 
           <span class="card-link">
-            Explore Wellington →
+            Explore Wellington &rarr;
           </span>
         </div>
 
@@ -203,11 +244,11 @@ import Layout from "@/components/layouts/Layout.astro";
 
           <p>
             Discover Take 10 Auckland and the team
-            creating safer nights in Tāmaki Makaurau.
+            creating safer nights in T&amacr;maki Makaurau.
           </p>
 
           <span class="card-link">
-            Explore Auckland →
+            Explore Auckland &rarr;
           </span>
         </div>
 
@@ -215,6 +256,19 @@ import Layout from "@/components/layouts/Layout.astro";
 
     </div>
 
+  </section>
+
+
+  <!-- GET INVOLVED -->
+  <section class="involved">
+    <div class="involved-card">
+      <h2>Want to help keep our nights safe?</h2>
+      <p>Take 10 runs thanks to our amazing volunteers and supporters.</p>
+      <div class="involved-buttons">
+        <a href="/volunteer/" class="involved-btn is-primary">Become a volunteer</a>
+        <a href="/support-us/" class="involved-btn">Make a donation</a>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -228,12 +282,12 @@ import Layout from "@/components/layouts/Layout.astro";
   .take10-page {
     background: #ffffff;
     color: #171717;
-    font-family: Arial, sans-serif;
+    font-family: inherit;
   }
 
   .take10-font,
   .hero h1 {
-    font-family: 'Fredoka', Arial, sans-serif;
+    font-family: 'Fredoka', 'Sora', sans-serif;
     font-weight: 700;
   }
 
@@ -252,7 +306,7 @@ import Layout from "@/components/layouts/Layout.astro";
   .hero-image {
     min-height: 650px;
     background-size: cover;
-    background-position: center;
+    background-position: center 75%;
     position: relative;
     border-radius: 24px;
     overflow: hidden;
@@ -263,10 +317,10 @@ import Layout from "@/components/layouts/Layout.astro";
     inset: 0;
     background: linear-gradient(
       to top,
-      rgba(20,10,0,0.75) 0%,
-      rgba(241,90,36,0.08) 55%,
-      rgba(0,0,0,0.05) 75%,
-      rgba(0,0,0,0.35) 100%
+      rgba(20,10,0,0.78) 0%,
+      rgba(20,10,0,0.25) 45%,
+      rgba(0,0,0,0) 65%,
+      rgba(0,0,0,0.45) 100%
     );
 
     display: flex;
@@ -461,13 +515,20 @@ import Layout from "@/components/layouts/Layout.astro";
   }
 
   .stat-icon {
-    font-size: 28px;
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     line-height: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  .stat-svg {
+    width: 30px;
+    height: 30px;
+    color: #f15a24;
   }
 
   .stat-number {
-    font-family: 'Fredoka', Arial, sans-serif;
+    font-family: 'Fredoka', 'Sora', sans-serif;
     font-weight: 700;
     font-size: clamp(28px, 3.2vw, 40px);
     color: #f15a24;
@@ -529,6 +590,15 @@ import Layout from "@/components/layouts/Layout.astro";
     grid-column: span 2;
   }
 
+  .help-full {
+    grid-column: 1 / -1;
+  }
+
+  .help-full .help-image {
+    height: auto;
+    aspect-ratio: 2.9 / 1;
+  }
+
   .help-image {
     height: 420px;
     border-radius: 18px;
@@ -553,7 +623,7 @@ import Layout from "@/components/layouts/Layout.astro";
   }
 
   .help-card h3 {
-    font-family: 'Fredoka', Arial, sans-serif;
+    font-family: 'Fredoka', 'Sora', sans-serif;
     font-weight: 600;
     font-size: 24px;
     color: #f15a24;
@@ -685,6 +755,176 @@ import Layout from "@/components/layouts/Layout.astro";
   .card-link {
     font-weight: 700;
     font-size: 15px;
+  }
+
+
+  /* FIND US */
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .find-us {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 30px 10px;
+  }
+
+  .find-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .find-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 26px 28px;
+    border: 1px solid #f1e4dc;
+    border-radius: 20px;
+    background: #fff;
+  }
+
+  .find-icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #f15a24;
+    color: #fff;
+  }
+
+  .find-svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .find-city {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f15a24;
+  }
+
+  .find-place {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #171717;
+  }
+
+  .find-time {
+    margin: 4px 0 10px;
+    font-size: 15px;
+    color: #555;
+  }
+
+  .find-link {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f15a24;
+    text-decoration: none;
+  }
+
+  .find-link:hover {
+    text-decoration: underline;
+  }
+
+  /* RADIO */
+
+  .radio-slot {
+    padding: 0 0 70px;
+  }
+
+  /* GET INVOLVED */
+
+  .involved {
+    padding: 80px 20px 20px;
+  }
+
+  .involved-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    border-radius: 28px;
+    background: #fdf0e9;
+    text-align: center;
+  }
+
+  .involved-card h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.15;
+  }
+
+  .involved-card p {
+    margin: 12px 0 28px;
+    color: #555;
+    font-size: 17px;
+  }
+
+  .involved-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .involved-btn {
+    display: inline-flex;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #171717;
+    background: #fff;
+    border: 1.5px solid #171717;
+    transition: transform 0.2s ease;
+  }
+
+  .involved-btn.is-primary {
+    background: #f15a24;
+    border-color: #f15a24;
+    color: #fff;
+  }
+
+  .involved-btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  @media (max-width: 800px) {
+    .find-us {
+      padding: 40px 20px 0;
+    }
+
+    .find-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .help-full .help-image {
+      height: 340px;
+      aspect-ratio: auto;
+    }
+
+    .locations-heading h2 {
+      font-size: 30px;
+    }
+
+    .locations-heading h2 .take10-font {
+      white-space: nowrap;
+    }
   }
 
 
