@@ -6,7 +6,8 @@ import FullSection from "@/components/layouts/full-section.astro";
 import H2 from "@/components/headings/h2.astro";
 import { Quotes } from "@/components/pages/home/Quotes";
 import HowYouCanHelp from "@/components/pages/home/HowYouCanHelp.astro";
-import LocalHeroPopup from "@/components/pages/home/LocalHeroPopup.astro";
+import ImpactStats from "@/components/pages/home/ImpactStats.astro";
+import SupportersMarquee from "@/components/pages/home/SupportersMarquee.astro";
 import RadioFeature from "@/components/pages/home/RadioFeature.astro";
 import TakeTenHighlight from "@/components/pages/home/TakeTenHighlight.astro";
 import { Image } from "astro:assets";
@@ -21,7 +22,6 @@ const { Content } = await render(entry);
 
 <Layout title={entry.data.title}>
 
-  <LocalHeroPopup />
 
   <!-- HERO -->
   <section class="relative w-full">
@@ -44,10 +44,10 @@ const { Content } = await render(entry);
       </video>
 
       <!-- SUBTLE DARK OVERLAY FOR TEXT CONTRAST -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/5 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
 
       <!-- SOFT DARK SHADE AT THE TOP SO THE WHITE MENU STAYS READABLE -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/55 to-transparent"></div>
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/35 to-transparent"></div>
 
       <!-- SOFT CENTER SHADE SO THE TITLE STAYS READABLE -->
       <div class="hero-center-shade pointer-events-none absolute inset-0"></div>
@@ -61,7 +61,7 @@ const { Content } = await render(entry);
             <span>strengthening communities.</span>
           </h1>
 
-          <p class="hero-sub">Working together for a better tomorrow</p>
+          <p class="hero-sub">Safe nights out and full lunchboxes, across Wellington and Auckland</p>
 
           <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
 
@@ -87,11 +87,6 @@ const { Content } = await render(entry);
       </div>
 
 
-      <!-- BOTTOM RIGHT QUOTE -->
-      <div class="hero-quote absolute bottom-8 right-6 hidden text-right text-white sm:bottom-10 sm:right-12 sm:block">
-        <p>&ldquo;Small actions,</p>
-        <p>big change.&rdquo;</p>
-      </div>
 
     </div>
 
@@ -101,8 +96,13 @@ const { Content } = await render(entry);
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 
     /* Soft dark glow behind the centered title */
+    /* Brighter, warmer look for the night-time video */
+    .hero-video {
+      filter: brightness(1.18) saturate(1.08) contrast(0.96);
+    }
+
     .hero-center-shade {
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.12) 45%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0.06) 45%, transparent 70%);
     }
 
     /* "Supporting people, strengthening communities." */
@@ -286,6 +286,10 @@ const { Content } = await render(entry);
 
 
 
+  <!-- KEY NUMBERS -->
+  <ImpactStats />
+
+
   <!-- FEATURED STORY -->
   <Section class="mt-10 md:mt-16">
     <a href="/news/looking-back-on-2026/" class="featured-story group">
@@ -332,6 +336,11 @@ const { Content } = await render(entry);
     <Quotes />
 
   </FullSection>
+
+
+  <!-- SUPPORTERS -->
+  <SupportersMarquee />
+
 
 
 
