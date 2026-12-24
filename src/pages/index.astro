@@ -1,11 +1,10 @@
 ---
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import Layout from "@/components/layouts/Layout.astro";
 import Section from "@/components/layouts/section.astro";
 import FullSection from "@/components/layouts/full-section.astro";
 import H2 from "@/components/headings/h2.astro";
 import { Quotes } from "@/components/pages/home/Quotes";
-import NewsCard from "@/components/pages/news/NewsCard.astro";
 import HowYouCanHelp from "@/components/pages/home/HowYouCanHelp.astro";
 import LocalHeroPopup from "@/components/pages/home/LocalHeroPopup.astro";
 import RadioFeature from "@/components/pages/home/RadioFeature.astro";
@@ -13,10 +12,6 @@ import TakeTenHighlight from "@/components/pages/home/TakeTenHighlight.astro";
 import { Image } from "astro:assets";
 import doSomeGoodPhoto from "@/assets/img/programmes/dosomegood.jpg";
 import take10Photo from "@/assets/img/programmes/take10.jpg";
-
-const posts = (await getCollection("posts", ({ data }) => data.published)).sort(
-  (a, b) => Number(b.data.date) - Number(a.data.date),
-);
 
 const entry = await getEntry("pages", "index");
 if (!entry) throw new Error("Could not find page");
@@ -173,23 +168,23 @@ const { Content } = await render(entry);
   </style>
 
 
-  <!-- RADIO FEATURE -->
-  <RadioFeature />
-
-  <!-- A NIGHT AT TAKE 10 -->
-  <TakeTenHighlight />
-
 
   <!-- OUR PROGRAMMES -->
-  <Section id="our-programmes">
+  <Section id="our-programmes" class="pt-16 md:pt-24">
 
-    <div class="mb-12 text-center">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-orange-500">
+        What we do
+      </p>
 
       <h2 class="text-4xl font-bold text-gray-900">
-        Our Programmes
+        Our programmes
       </h2>
 
-      <div class="mx-auto mt-4 h-1 w-20 bg-orange-500"></div>
+      <p class="mt-5 text-lg leading-relaxed text-gray-600">
+        We support people at risk of harm through two programmes: Do Some Good, bringing kai to tamariki in local schools, and Take 10, a late-night safe space in Wellington and Auckland.
+      </p>
 
     </div>
 
@@ -290,39 +285,39 @@ const { Content } = await render(entry);
   </Section>
 
 
-  <!-- WHO WE ARE -->
-  <Section class="mt-12 md:mt-16">
 
-    <div class="mx-auto mb-10 max-w-3xl text-center">
-
-      <p
-        class="mb-3 text-sm font-semibold uppercase tracking-wide text-orange-500"
-      >
-        Who we are
-      </p>
-
-      <H2>
-        Making a real difference, together
-      </H2>
-
-      <p class="mt-6 text-lg leading-relaxed text-gray-600">
-        Vulnerable Support Charitable Trust is a leading provider of support to those who are at risk of harm across Wellington, Porirua, and Hutt Valley. At the heart of our holistic practice model is a firm basis of reducing harm, promoting respect, and working towards an equitable future.
-      </p>
-
-    </div>
-
-
-    <div
-      class="mx-auto mt-4 max-w-3xl rounded-2xl bg-gray-50 p-10 text-center"
-    >
-
-      <p class="text-lg leading-relaxed text-gray-700">
-        Our vision is for inclusive local communities where all people are prospering, able to achieve their goals, valued, and protected from harm. We respect all communities and provide support in a non-judgemental and inclusive manner.
-      </p>
-
-    </div>
-
+  <!-- FEATURED STORY -->
+  <Section class="mt-10 md:mt-16">
+    <a href="/news/looking-back-on-2026/" class="featured-story group">
+      <div class="featured-img">
+        <img src="/img/news/story-2026-volunteers.jpg" alt="The Take 10 volunteer team" loading="lazy" />
+      </div>
+      <div class="featured-text">
+        <p class="featured-kicker">Featured story</p>
+        <h2 class="featured-title">Looking back on 2026</h2>
+        <p class="featured-sub">in Auckland and Wellington</p>
+        <p class="featured-excerpt">
+          A year of growth, wild Wellington weather, a new home in Auckland and the incredible volunteers who show up every weekend.
+        </p>
+        <span class="featured-btn">Read our story <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
+    <p class="mt-5 text-right">
+      <a href="/news/" class="all-news">See all news <span aria-hidden="true">&rarr;</span></a>
+    </p>
   </Section>
+
+
+  <!-- A NIGHT AT TAKE 10 -->
+  <div class="mt-12 md:mt-16">
+    <TakeTenHighlight />
+  </div>
+
+
+  <!-- RADIO FEATURE -->
+  <div class="mt-6 mb-12 md:mt-10 md:mb-20">
+    <RadioFeature />
+  </div>
 
 
   <HowYouCanHelp />
@@ -339,24 +334,38 @@ const { Content } = await render(entry);
   </FullSection>
 
 
-  <Section>
-
-    <H2>
-      Latest news
-    </H2>
-
-    <div class="mx-auto grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-9">
-
-      {posts.slice(0, 3).map((post) => (
-        <NewsCard post={post} />
-      ))}
-
-    </div>
-
-  </Section>
 
 </Layout>
 
+
+<style>
+  .featured-story {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #fdf0e9;
+    text-decoration: none;
+    color: inherit;
+  }
+  .featured-story:hover { text-decoration: none; }
+  .featured-img { overflow: hidden; min-height: 380px; }
+  .featured-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 0.6s ease; display: block; }
+  .featured-story:hover .featured-img img { transform: scale(1.04); }
+  .featured-text { display: flex; flex-direction: column; justify-content: center; padding: clamp(30px, 5vw, 64px); }
+  .featured-kicker { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #f15a24; }
+  .featured-title { margin: 0; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; font-weight: 700; color: #171717; }
+  .featured-sub { margin: 6px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(24px, 2.4vw, 32px); color: #171717; }
+  .featured-excerpt { margin: 20px 0 28px; font-size: 17px; line-height: 1.7; color: #555; }
+  .featured-btn { align-self: flex-start; display: inline-flex; gap: 8px; padding: 14px 26px; border-radius: 999px; background: #f15a24; color: #fff; font-weight: 600; transition: transform 0.2s ease; }
+  .featured-story:hover .featured-btn { transform: translateX(4px); }
+  .all-news { font-size: 15px; font-weight: 600; color: #f15a24; text-decoration: none; }
+  .all-news:hover { text-decoration: underline; }
+  @media (max-width: 800px) {
+    .featured-story { grid-template-columns: 1fr; }
+    .featured-img { min-height: 260px; height: 260px; }
+  }
+</style>
 
 <style is:global>
   html {
