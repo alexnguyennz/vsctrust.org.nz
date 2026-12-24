@@ -22,6 +22,8 @@ const posts = defineCollection({
       author: reference("team"),
       image: image(),
       published: z.boolean(),
+      // true = this post has its own designed page in src/pages/news/
+      customPage: z.boolean().optional(),
     }),
 });
 
