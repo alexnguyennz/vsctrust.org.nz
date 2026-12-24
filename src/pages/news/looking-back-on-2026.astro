@@ -1,0 +1,259 @@
+---
+import Layout from "@/components/layouts/Layout.astro";
+
+const partners = [
+  "Auckland Council",
+  "Wellington City Council",
+  "Ng\u0101ti Wh\u0101tua \u014cr\u0101kei",
+  "M Social Hotel",
+  "Cyberdyne",
+  "Absolute Security Group",
+  "M\u0101ori Wardens",
+  "Hospitality New Zealand",
+];
+
+const gallery = [
+  { src: "/img/take10/help-water.jpg", alt: "A Take 10 volunteer offering water" },
+  { src: "/img/take10/help-first-aid.jpg", alt: "A volunteer applying a plaster" },
+  { src: "/img/news/story-2026-vehicle.jpg", alt: "The Take 10 vehicle" },
+  { src: "/img/news/story-2026-night.jpg", alt: "Take 10 volunteers sharing water on a night out" },
+];
+---
+
+<Layout title="Looking back on 2026 in Auckland and Wellington">
+  <article class="story">
+    <!-- HERO -->
+    <header class="story-hero">
+      <img src="/img/news/take10/take10-hero.jpg" alt="People relaxing in the Take 10 rest area" />
+      <div class="story-hero-shade"></div>
+      <div class="story-hero-text">
+        <p class="story-eyebrow">News &middot; December 2026</p>
+        <h1>Looking back on 2026</h1>
+        <p class="story-sub">in Auckland and Wellington</p>
+      </div>
+    </header>
+
+    <!-- INTRO -->
+    <section class="story-intro">
+      <p class="story-lead">
+        What a year it has been for Take 10! 2026 brought growth, challenges,
+        new friendships and plenty of memorable nights in both of our cities.
+      </p>
+      <p>
+        We're so proud of our teams, and so grateful to everyone who helped make
+        Take 10 a welcoming place on a night out.
+      </p>
+    </section>
+
+    <!-- KEY FACTS -->
+    <section class="story-facts">
+      <div><strong>2</strong><span>cities, one mission</span></div>
+      <div><strong>1st</strong><span>full year in Auckland</span></div>
+      <div><strong>Fri &amp; Sat</strong><span>every weekend, whatever the weather</span></div>
+    </section>
+
+    <!-- AUCKLAND -->
+    <section class="story-split">
+      <div class="story-split-img">
+        <img src="/img/news/story-2026-auckland.jpg" alt="Take 10 volunteers in Auckland" loading="lazy" />
+      </div>
+      <div class="story-split-text">
+        <p class="story-kicker">Auckland</p>
+        <h2>Finding our place</h2>
+        <p>
+          2026 was our first full year in T&amacr;maki Makaurau Auckland. Take 10 needs
+          power for phone charging, water, shelter and a quiet space where someone
+          can take a moment, so finding the right spot was one of our biggest challenges.
+        </p>
+        <p>
+          After a summer on Quay Street, the colder, wetter nights made things harder.
+          Thanks to the wonderful support of Auckland Council and Ng&amacr;ti Wh&amacr;tua &Omacr;r&amacr;kei,
+          we moved into <b>Te Wharekura on Quay Street</b>, a sheltered, recognisable home
+          where people can easily find us.
+        </p>
+        <p>
+          A big thank you to M Social Hotel too, for storing our equipment and always
+          being happy to lend a hand.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <blockquote class="story-quote">
+      <p>&ldquo;People now recognise Take 10, and many come back week after week for water, a phone charge, a chat and, of course, a couple of lollies.&rdquo;</p>
+    </blockquote>
+
+    <!-- WELLINGTON -->
+    <section class="story-split is-reverse">
+      <div class="story-split-img">
+        <img src="/img/news/take10/take10-wellington.jpg" alt="Take 10 volunteers in Wellington" loading="lazy" />
+      </div>
+      <div class="story-split-text">
+        <p class="story-kicker">Wellington</p>
+        <h2>Whatever the weather</h2>
+        <p>
+          In Te Whanganui-a-Tara Wellington, Take 10 continues to be a familiar part of
+          the city's nightlife. Our trusty vehicle has been with us since 2019 and is
+          starting to show its age, so we're exploring a more permanent home close to our usual spot.
+        </p>
+        <p>
+          We've had some very cold, wet and windy nights this year. On rainy nights the
+          bean bags and games stay packed away, but one thing never changes: our team shows up.
+        </p>
+        <p>
+          One of our favourite times of the year is when new students arrive in the city,
+          and Take 10 slowly becomes a familiar part of their night out.
+        </p>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="story-partners">
+      <p class="story-kicker">Working together</p>
+      <h2>Thank you to our partners</h2>
+      <p>Take 10 doesn't work alone. We're so grateful to everyone who supports our mahi.</p>
+      <ul>
+        {partners.map((p) => <li>{p}</li>)}
+      </ul>
+    </section>
+
+    <!-- VOLUNTEERS -->
+    <section class="story-volunteers">
+      <img src="/img/news/story-2026-volunteers.jpg" alt="The Take 10 volunteer team" loading="lazy" />
+      <div class="story-volunteers-card">
+        <p class="story-kicker">The heart of Take 10</p>
+        <h2>Our incredible volunteers</h2>
+        <p>
+          Every weekend, our volunteers turn up late into the night, often in
+          less-than-ideal conditions, with kindness, patience and a good sense of humour.
+          Sometimes they help someone charge their phone, find their friends or get home safely.
+          Other times, they simply listen.
+        </p>
+        <p class="story-volunteers-quote">
+          &ldquo;Take 10 is more than just a place to get water or charge a phone.
+          It's about people, connection and kindness.&rdquo;
+        </p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="story-gallery">
+      {gallery.map((g) => <img src={g.src} alt={g.alt} loading="lazy" />)}
+    </section>
+
+    <!-- LOOKING AHEAD -->
+    <section class="story-end">
+      <p class="story-kicker">Looking ahead</p>
+      <h2>Here's to 2027</h2>
+      <p>
+        There will be more challenges and more unpredictable weather, but also more
+        chances to connect with people and keep providing a safe, welcoming space in
+        our cities at night.
+      </p>
+      <p class="story-thanks">Thank you for being part of our year.</p>
+      <div class="story-buttons">
+        <a href="/volunteer/" class="story-btn is-primary">Become a volunteer</a>
+        <a href="/support-us/" class="story-btn">Support Take 10</a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap");
+
+  .story { color: #171717; }
+  .story p { line-height: 1.75; }
+
+  .story-kicker {
+    margin: 0 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f15a24;
+  }
+
+  .story h2 {
+    margin: 0 0 18px;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.1;
+  }
+
+  /* HERO */
+  .story-hero {
+    position: relative;
+    margin: 8px 12px 0;
+    border-radius: 28px;
+    overflow: hidden;
+    height: min(78vh, 680px);
+  }
+  .story-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+  .story-hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,8,2,0.8) 0%, rgba(15,8,2,0.15) 55%, rgba(0,0,0,0.35) 100%); }
+  .story-hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px clamp(24px, 6vw, 80px); color: #fff; }
+  .story-eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #ffd9c4; }
+  .story-hero h1 { margin: 0; font-size: clamp(40px, 6.5vw, 84px); line-height: 1; color: #fff; }
+  .story-sub { margin: 10px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(26px, 3.2vw, 40px); color: #fff; }
+
+  /* INTRO */
+  .story-intro { max-width: 760px; margin: 0 auto; padding: 80px 24px 40px; text-align: center; color: #444; font-size: 18px; }
+  .story-lead { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.45 !important; color: #171717; margin: 0 0 18px; }
+
+  /* FACTS */
+  .story-facts { max-width: 1000px; margin: 0 auto 90px; padding: 0 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .story-facts div { background: #fdf0e9; border-radius: 22px; padding: 28px 20px; text-align: center; }
+  .story-facts strong { display: block; font-size: clamp(30px, 3.4vw, 44px); color: #f15a24; line-height: 1; }
+  .story-facts span { display: block; margin-top: 8px; font-size: 15px; color: #555; }
+
+  /* SPLIT */
+  .story-split { max-width: 1180px; margin: 0 auto; padding: 0 24px 90px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
+  .story-split.is-reverse .story-split-img { order: 2; }
+  .story-split-img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 26px; display: block; }
+  .story-split-text p { color: #444; font-size: 17px; }
+
+  /* QUOTE */
+  .story-quote { max-width: 900px; margin: 0 auto 100px; padding: 0 24px; text-align: center; }
+  .story-quote p { margin: 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.3 !important; color: #f15a24; }
+
+  /* PARTNERS */
+  .story-partners { max-width: 1000px; margin: 0 auto 100px; padding: 56px 24px; text-align: center; background: #f7f5f0; border-radius: 28px; }
+  .story-partners > p:not(.story-kicker) { color: #555; margin: 0 0 26px; }
+  .story-partners ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .story-partners li { padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid #ece6dc; font-size: 15px; font-weight: 600; }
+
+  /* VOLUNTEERS */
+  .story-volunteers { position: relative; max-width: 1240px; margin: 0 auto 100px; padding: 0 12px; }
+  .story-volunteers img { width: 100%; height: clamp(420px, 60vw, 640px); object-fit: cover; object-position: center 20%; border-radius: 28px; display: block; }
+  .story-volunteers-card { position: relative; margin: -120px auto 0; max-width: 760px; background: #fff; border-radius: 26px; padding: 44px clamp(24px, 5vw, 56px); box-shadow: 0 24px 60px rgba(0,0,0,0.12); }
+  .story-volunteers-card p { color: #444; font-size: 17px; }
+  .story-volunteers-quote { margin: 22px 0 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px !important; line-height: 1.35 !important; color: #171717 !important; }
+
+  /* GALLERY */
+  .story-gallery { max-width: 1240px; margin: 0 auto 100px; padding: 0 12px; display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 240px; gap: 12px; }
+  .story-gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
+  .story-gallery img:first-child { grid-row: 1 / 3; }
+  .story-gallery img:last-child { grid-column: 2 / 4; }
+
+  /* END */
+  .story-end { max-width: 760px; margin: 0 auto; padding: 0 24px 40px; text-align: center; }
+  .story-end p { color: #444; font-size: 17px; }
+  .story-thanks { margin: 24px 0 30px; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 30px !important; color: #f15a24 !important; }
+  .story-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .story-btn { display: inline-flex; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; color: #171717; border: 1.5px solid #171717; }
+  .story-btn.is-primary { background: #f15a24; border-color: #f15a24; color: #fff; }
+  .story-btn:hover { text-decoration: none; transform: translateY(-2px); }
+
+  @media (max-width: 800px) {
+    .story-hero { height: 70vh; }
+    .story-intro { padding: 56px 22px 30px; }
+    .story-facts { grid-template-columns: 1fr; margin-bottom: 60px; }
+    .story-split { grid-template-columns: 1fr; padding-bottom: 60px; }
+    .story-split.is-reverse .story-split-img { order: 0; }
+    .story-split-img img { aspect-ratio: 4 / 3; }
+    .story-quote, .story-partners, .story-volunteers, .story-gallery { margin-bottom: 60px; }
+    .story-volunteers-card { margin: -60px 12px 0; }
+    .story-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; }
+    .story-gallery img:first-child { grid-row: auto; grid-column: 1 / 3; }
+    .story-gallery img:last-child { grid-column: auto; }
+  }
+</style>
