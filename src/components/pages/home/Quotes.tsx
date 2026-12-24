@@ -21,17 +21,18 @@ const Card = ({ quote }: { name?: string; quote: string }) => {
   return (
     <figure
       className={
-        "relative w-72 cursor-default overflow-hidden rounded-3xl border border-gray-100 bg-gray-50 p-5 transition-colors hover:bg-gray-100"
+        "relative w-80 cursor-default overflow-hidden rounded-3xl border border-orange-100 bg-[#fdf0e9] p-7 sm:w-96"
       }
     >
-      <blockquote className="text-sm text-gray-600">{quote}</blockquote>
+      <span aria-hidden="true" className="block font-serif text-5xl leading-none text-orange-500">&ldquo;</span>
+      <blockquote className="mt-1 text-base leading-relaxed text-gray-800 sm:text-lg">{quote}</blockquote>
     </figure>
   );
 };
 
 export function Quotes() {
   return (
-    <Marquee pauseOnHover className="[--duration:30s]">
+    <Marquee pauseOnHover className="[--duration:45s]">
       {quotes.map((quote, idx) => (
         <Card key={idx} {...quote} />
       ))}

@@ -1,0 +1,106 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+
+// Logos come from the Take 10 and Do Some Good sponsor lists (CloudCannon).
+const take10 = await getCollection("take10Sponsors");
+const dsg = await getCollection("dosomegoodSponsors");
+
+const seen = new Set();
+const logos = [...take10, ...dsg].filter((s) => {
+  const key = s.data.name.toLowerCase();
+  if (seen.has(key)) return false;
+  seen.add(key);
+  return true;
+});
+---
+
+<section class="supporters" aria-label="Our supporters">
+  <p class="supporters-title">Proudly supported by</p>
+  <div class="supporters-track-wrap">
+    <div class="supporters-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="supporters-list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {logos.map((s) => (
+              <li>
+                <Image src={s.data.image} alt={copy === 0 ? s.data.name : ""} height={120} class="supporters-logo" />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .supporters {
+    padding: 56px 0 24px;
+  }
+
+  .supporters-title {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+  }
+
+  .supporters-track-wrap {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .supporters-track {
+    display: flex;
+    width: max-content;
+    animation: supporters-scroll 45s linear infinite;
+  }
+
+  .supporters-track:hover {
+    animation-play-state: paused;
+  }
+
+  .supporters-list {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    margin: 0;
+    padding: 0 32px;
+    list-style: none;
+  }
+
+  .supporters-logo {
+    height: 56px;
+    width: auto;
+    max-width: 160px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+
+  .supporters-logo:hover {
+    filter: none;
+    opacity: 1;
+  }
+
+  @keyframes supporters-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .supporters-track { animation: none; }
+    .supporters-track-wrap { overflow-x: auto; }
+  }
+
+  @media (max-width: 640px) {
+    .supporters-list { gap: 40px; }
+    .supporters-logo { height: 44px; max-width: 120px; }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+// Scrolling band of key facts (light version).
+const facts = [
+  { big: "Since 2016", small: "keeping people safe on a night out" },
+  { big: "13", small: "schools & kindergartens receiving kai" },
+  { big: "Fri & Sat", small: "10pm&ndash;3am, every weekend" },
+  { big: "2 cities", small: "Wellington & Auckland" },
+  { big: "100% free", small: "safe & non-judgemental" },
+  { big: "Trained", small: "volunteers on every shift" },
+];
+---
+
+<section class="ticker" aria-label="Our impact">
+  <div class="ticker-track">
+    {
+      [0, 1].map((copy) => (
+        <ul class="ticker-list" aria-hidden={copy === 1 ? "true" : undefined}>
+          {facts.map((f) => (
+            <li class="ticker-item">
+              <span class="ticker-big">{f.big}</span>
+              <span class="ticker-small" set:html={f.small} />
+              <svg class="ticker-star" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0,-11 C1,-3 3,-1 11,0 C3,1 1,3 0,11 C-1,3 -3,1 -11,0 C-3,-1 -1,-3 0,-11Z" /></svg>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .ticker {
+    margin-top: 48px;
+    overflow: hidden;
+    background: #fdf0e9;
+    border-top: 1px solid #f7dfd2;
+    border-bottom: 1px solid #f7dfd2;
+    padding: 26px 0;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 50s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .ticker-list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0 0 0 40px;
+    white-space: nowrap;
+  }
+
+  .ticker-big {
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 700;
+    color: #f15a24;
+    line-height: 1;
+  }
+
+  .ticker-small {
+    font-size: 16px;
+    color: #5b4a40;
+  }
+
+  .ticker-star {
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    margin-left: 28px;
+    fill: #f6b38f;
+  }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .ticker { overflow-x: auto; }
+  }
+</style>
