@@ -1,12 +1,23 @@
 ---
 // "As heard on" radio feature for Take 10.
-// Replace episodeUrl with the direct link to the Take 10 episode when you have it.
+// To add another interview, add a line to the episodes list below.
 interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
 
-const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
+const episodes = [
+  {
+    station: "RNZ",
+    show: "Saturday Morning",
+    url: "https://www.rnz.co.nz/national/programmes/saturday/audio/2019064534/safer-streets-this-party-season",
+  },
+  {
+    station: "Access Radio",
+    show: "B-Side Stories",
+    url: "https://accessradio.org.nz/shows-podcasts/b-side-stories/",
+  },
+];
 ---
 
 <section class:list={["radio-wrap", compact && "is-compact"]}>
@@ -21,13 +32,13 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
     </div>
 
     <div class="radio-text">
-      <p class="radio-eyebrow">As heard on Wellington Access Radio</p>
+      <p class="radio-eyebrow">As heard on RNZ &amp; Access Radio</p>
       <h2 class="radio-title">
-        Take 10 on <span>B-Side Stories</span>
+        Take 10 <span>on the radio</span>
       </h2>
       <p class="radio-desc">
         Tune in to hear the story behind Take 10: how it started, what a night
-        out looks like for our volunteers, and why keeping Wellington's nights
+        out looks like for our volunteers, and why keeping our cities' nights
         safe matters.
       </p>
     </div>
@@ -37,15 +48,23 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
         <span></span><span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span><span></span>
       </div>
-      <a
-        href={episodeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="radio-button"
-      >
-        <span class="radio-play" aria-hidden="true">&#9654;</span>
-        Listen now
-      </a>
+      <div class="radio-buttons">
+        {
+          episodes.map((episode, i) => (
+            <a
+              href={episode.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={["radio-button", i > 0 && "is-secondary"]}
+            >
+              <span class="radio-play" aria-hidden="true">&#9654;</span>
+              <span>
+                {episode.station} <span class="radio-show">&middot; {episode.show}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -186,6 +205,26 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
     font-size: 0.8rem;
   }
 
+  .radio-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-button.is-secondary {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  }
+
+  .radio-button.is-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .radio-show {
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
   /* Smaller version (for the Take 10 page) */
   .is-compact .radio-card {
     padding: 24px 32px;
@@ -238,6 +277,10 @@ const episodeUrl = "https://accessradio.org.nz/shows-podcasts/b-side-stories/";
 
     .radio-button {
       justify-content: center;
+    }
+
+    .radio-buttons {
+      width: 100%;
     }
   }
 
