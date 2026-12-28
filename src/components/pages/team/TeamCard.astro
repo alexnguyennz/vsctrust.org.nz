@@ -4,16 +4,19 @@ import { render, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 
 interface Props {
-  member: CollectionEntry<"team">;
+  member: CollectionEntry<"team"> | CollectionEntry<"trust">;
+  featured?: boolean;
+  note?: string;
+  light?: boolean;
 }
 
-const { member } = Astro.props;
+const { member, featured = false, note, light = false } = Astro.props;
 const { Content } = await render(member);
 const position = member.data.position.trim();
 const bioId = `bio-${member.id}`;
 ---
 
-<article class="team-card">
+<article class:list={["team-card", { "is-featured": featured, "is-light": light }]}>
   <div class="team-card-top">
     <Image
       src={member.data.image}
@@ -25,6 +28,12 @@ const bioId = `bio-${member.id}`;
     <div>
       <h2 class="team-card-name">{member.data.name}</h2>
       <p class="team-card-role">{position}</p>
+      {note && (
+        <p class="team-card-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.2-4.1 5.8-.8z" /></svg>
+          {note}
+        </p>
+      )}
     </div>
   </div>
 
@@ -90,6 +99,56 @@ const bioId = `bio-${member.id}`;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #c2481c;
+  }
+
+  .team-card-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #3d2f27;
+  }
+
+  .team-card-note svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    fill: #f15a24;
+  }
+
+  .team-card.is-light {
+    background: #fff;
+    border: 1.5px solid #f6c9ad;
+    box-shadow: 0 10px 30px rgba(241, 90, 36, 0.06);
+  }
+
+  .team-card.is-light .team-card-role {
+    background: #fdf0e9;
+  }
+
+  .team-card.is-light .team-card-bio::after {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  }
+
+  .team-card.is-light .team-card-photo {
+    border-color: #fdf0e9;
+  }
+
+  .team-card.is-featured {
+    grid-column: 1 / -1;
+  }
+
+  .team-card.is-featured .team-card-photo {
+    width: 132px;
+    height: 132px;
+  }
+
+  .team-card.is-featured .team-card-name {
+    font-size: 30px;
   }
 
   .team-card-bio {
@@ -166,6 +225,9 @@ const bioId = `bio-${member.id}`;
     .team-card { padding: 24px; border-radius: 22px; }
     .team-card-photo { width: 84px; height: 84px; }
     .team-card-name { font-size: 22px; }
+    .team-card.is-featured .team-card-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .team-card.is-featured .team-card-photo { width: 96px; height: 96px; }
+    .team-card.is-featured .team-card-name { font-size: 24px; }
   }
 </style>
 

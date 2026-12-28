@@ -2,13 +2,14 @@
 import { getCollection } from "astro:content";
 
 import Layout from "@/components/layouts/Layout.astro";
-import TeamMember from "@/components/pages/team/TeamMember.astro";
+import TeamCard from "@/components/pages/team/TeamCard.astro";
 import { Image } from "astro:assets";
 import trustIllustration from "@/assets/img/trust-illustration.png";
 
 const trustMembers = (await getCollection("trust")).sort(
   (a, b) => a.data.order - b.data.order,
 );
+const [chair, ...trustees] = trustMembers;
 
 const title = "The Trust";
 ---
@@ -19,10 +20,10 @@ const title = "The Trust";
        TRUST HERO
        ===================================================== -->
 
-  <section class="trust-hero relative w-full overflow-hidden bg-[#FDF4EA]">
+  <section class="team-hero relative w-full overflow-hidden bg-[#FDF4EA]">
 
     <div
-      class="relative z-10 mx-auto grid min-h-[560px] max-w-7xl items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:px-10"
+      class="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-6 pb-14 pt-20 lg:grid-cols-2 lg:gap-12 lg:px-10 lg:pb-14 lg:pt-28"
     >
 
       <!-- LEFT: TEXT -->
@@ -42,18 +43,17 @@ const title = "The Trust";
 
 
         <h1
-          class="text-5xl font-bold leading-[1.05] tracking-tight text-gray-950 sm:text-6xl"
+          class="text-4xl font-bold leading-[1.05] tracking-tight text-gray-950 sm:text-5xl"
         >
-          The people who
-          <br />
-          stand behind our work
+          The people<br />
+          behind the Trust
         </h1>
 
 
         <p
-          class="mt-6 max-w-md text-lg leading-relaxed text-gray-700 sm:text-xl"
+          class="mt-5 max-w-md text-lg leading-relaxed text-gray-700"
         >
-          Meet the trustees who support the vision and direction of
+          Meet the trustees who guide the vision and direction of
           Vulnerable Support Charitable Trust.
         </p>
 
@@ -68,10 +68,10 @@ const title = "The Trust";
           alt="Vulnerable Support Charitable Trust trustees"
           width={700}
           height={480}
-          class="w-full max-w-lg object-contain"
+          class="w-full max-w-sm object-contain"
         />
 
-        <p class="trust-note mt-2 text-center text-base text-gray-800 sm:text-lg">
+        <p class="team-note mt-2 text-center text-gray-800">
           Stronger communities together
         </p>
 
@@ -89,7 +89,7 @@ const title = "The Trust";
       <svg
         viewBox="0 0 1440 180"
         preserveAspectRatio="none"
-        class="block h-[120px] w-full sm:h-[145px] lg:h-[165px]"
+        class="block h-[50px] w-full sm:h-[60px] lg:h-[70px]"
         xmlns="http://www.w3.org/2000/svg"
       >
 
@@ -114,24 +114,51 @@ const title = "The Trust";
 
 
   <!-- =====================================================
-       TRUST MEMBERS
+       TRUSTEES
        ===================================================== -->
 
   <section class="bg-white">
-
-    <div class="mx-auto max-w-6xl px-6 pb-20 pt-8 lg:px-10 lg:pt-12">
-
-      {
-        trustMembers.map((trust) => (
-          <TeamMember
-            trust={trust}
-            category="trust"
-          />
-        ))
-      }
-
+    <ul class="trust-facts" aria-label="About the Trust">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" /><path d="M9 12l2 2 4-4" /></svg>
+        Registered charity CC55753
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /><path d="M16 3v4M8 3v4M4 11h16" /></svg>
+        Take 10 running since 2016
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z" /></svg>
+        Wellington &amp; Auckland
+      </li>
+    </ul>
+    <div class="team-grid mx-auto max-w-6xl px-6 pt-4 lg:px-10">
+      {chair && (
+        <TeamCard
+          member={chair}
+          featured
+          light
+          note="Semi-Finalist, 2027 Kiwibank New Zealander of the Year Awards"
+        />
+      )}
+      {trustees.map((member) => <TeamCard member={member} light />)}
     </div>
+  </section>
 
+
+  <!-- =====================================================
+       JOIN US
+       ===================================================== -->
+
+  <section class="team-join">
+    <div class="team-join-card">
+      <h2>Want to support our work?</h2>
+      <p>Every donation helps keep Take 10 and Do Some Good going.</p>
+      <div class="team-join-buttons">
+        <a href="/support-us/" class="team-join-btn is-primary">Make a donation</a>
+        <a href="/team/" class="team-join-btn">Meet our team</a>
+      </div>
+    </div>
   </section>
 
 </Layout>
@@ -139,19 +166,151 @@ const title = "The Trust";
 
 <style is:global>
 
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap');
+
+
   html {
     scroll-behavior: smooth;
   }
 
-  .trust-note {
-    font-family: 'Dancing Script', cursive;
+
+  /* =====================================================
+     HERO
+     ===================================================== */
+
+  .team-hero {
+    min-height: 0;
+  }
+
+  .team-note {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+  }
+
+  .trust-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 14px;
+    max-width: 72rem;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+    list-style: none;
+  }
+
+  .trust-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #fdf0e9;
+    font-size: 15px;
+    font-weight: 600;
+    color: #3d2f27;
+  }
+
+  .trust-facts svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #f15a24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+
+  .team-join {
+    padding: 80px 24px 96px;
+  }
+
+  .team-join-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    border-radius: 28px;
+    background: #fdf0e9;
+    text-align: center;
+  }
+
+  .team-join-card h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .team-join-card p {
+    margin: 12px 0 28px;
+    color: #555;
+    font-size: 17px;
+  }
+
+  .team-join-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .team-join-btn {
+    display: inline-flex;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #171717;
+    background: #fff;
+    border: 1.5px solid #171717;
+    transition: transform 0.2s ease;
+  }
+
+  .team-join-btn.is-primary {
+    background: #f15a24;
+    border-color: #f15a24;
+    color: #fff;
+  }
+
+  .team-join-btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .team-grid { grid-template-columns: 1fr; }
   }
 
 
+  /* =====================================================
+     TABLET
+     ===================================================== */
+
   @media (max-width: 1024px) {
 
-    .trust-hero {
-      min-height: 520px;
+    .team-hero {
+      min-height: 0;
+    }
+
+  }
+
+
+  /* =====================================================
+     MOBILE
+     ===================================================== */
+
+  @media (max-width: 768px) {
+
+    .team-hero {
+      min-height: 0;
     }
 
   }
