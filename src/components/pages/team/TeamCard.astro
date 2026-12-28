@@ -232,14 +232,22 @@ const bioId = `bio-${member.id}`;
 </style>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>(".team-card-more").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const card = btn.closest(".team-card");
-      if (!card) return;
-      const open = card.classList.toggle("is-open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-      const label = btn.querySelector(".more-label");
-      if (label) label.textContent = open ? "Show less" : "Read more";
+  // Runs on every page view, also after the site's smooth page transitions
+  // (a plain listener would only work when the page is loaded directly).
+  function setupTeamCards() {
+    document.querySelectorAll<HTMLButtonElement>(".team-card-more").forEach((btn) => {
+      if (btn.dataset.ready) return;
+      btn.dataset.ready = "true";
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".team-card");
+        if (!card) return;
+        const open = card.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        const label = btn.querySelector(".more-label");
+        if (label) label.textContent = open ? "Show less" : "Read more";
+      });
     });
-  });
+  }
+
+  document.addEventListener("astro:page-load", setupTeamCards);
 </script>
