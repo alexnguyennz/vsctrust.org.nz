@@ -4,7 +4,7 @@ import { Navigation } from "./Navigation";
 import { MobileSheet } from "./MobileSheet";
 import logo from "@/assets/img/logo/vsct-logo-new.png";
 const pathname = new URL(Astro.request.url).pathname;
-const isTake10 = pathname === "/take10/" || pathname === "/take10-wellington/";
+const isTake10 = pathname === "/take10/" || pathname === "/take10-wellington/" || pathname === "/take10-auckland/";
 const isHome = pathname === "/";
 ---
 <header
