@@ -1,12 +1,10 @@
 ---
 import type { GetImageResult, ImageMetadata } from "astro";
-import { getCollection, getEntry, render } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import Layout from "@/components/layouts/Layout.astro";
 import Section from "@/components/layouts/section.astro";
 import FullSection from "@/components/layouts/full-section.astro";
-import H2 from "@/components/headings/h2.astro";
-import AnchorButton from "@/components/layouts/anchor-button.astro";
 import poster from "@/assets/img/dosomegood/poster.png";
 import Marquee from "@/components/ui/marquee";
 import { Gallery } from "@/components/Gallery";
@@ -14,7 +12,6 @@ const sponsors = await getCollection("dosomegoodSponsors");
 const supporters = await getCollection("dosomegoodSupporters");
 const entry = await getEntry("pages", "dosomegood");
 if (!entry) throw new Error("Could not find page");
-const { Content } = await render(entry);
 // Generate thumbnails
 const images = await getCollection("dosomegoodImages");
 const importedImages = import.meta.glob("../content/dosomegoodImages/*");
@@ -28,236 +25,733 @@ for await (const image of images) {
     width: 500,
   });
 }
-// Large, sharp version of the intro photo (8.jpg)
-const heroImage = await getImage({
-  src: importedImages[`../content/dosomegoodImages/8.jpg`]() as unknown as string,
-  format: "webp",
-  width: 1600,
-});
+// Large, sharp versions of a few photos used in the page sections
+const bigImage = async (id: string, width = 1600) =>
+  getImage({
+    src: importedImages[`../content/dosomegoodImages/${id}.jpg`]() as unknown as string,
+    format: "webp",
+    width,
+  });
+const heroImage = await bigImage("7");
+const kaiImage = await bigImage("2", 1000);
+const partnersImage = await bigImage("4", 1000);
+const teamImage = await bigImage("12", 1000);
 ---
 <Layout title={entry.data.title}>
 
-  <!-- SIMPLE PAGE HEADER -->
-  <div class="bg-white pt-32 pb-10 text-center">
-    <p class="text-orange-500 text-sm font-semibold uppercase tracking-wide mb-3">
-      Our Programmes
-    </p>
-    <h1 class="text-4xl md:text-5xl font-bold text-gray-900">
-      Do Some Good
-    </h1>
-    <div class="mx-auto mt-4 h-1 w-20 bg-orange-500"></div>
-    <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto px-5">
-      Feeding tamariki. Supporting communities.
-    </p>
-  </div>
-
-  <!-- SINGLE INTRO PHOTO -->
-  <Section>
-    <img
-      src={heroImage.src}
-      alt="Do Some Good in action"
-      class="rounded-3xl w-full h-[420px] md:h-[520px] object-cover"
-    />
-  </Section>
-
-  <!-- WHAT DO WE DO -->
-  <Section>
-    <div class="grid gap-10 md:grid-cols-2 items-center">
-      <img
-        src={thumbnails["1"]?.src}
-        alt="Do Some Good delivery"
-        class="rounded-2xl w-full h-80 object-cover"
-      />
-      <div>
-        <p class="text-orange-500 text-sm font-semibold uppercase tracking-wide mb-2">
-          What do we do?
-        </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
-          We deliver fresh and tasty kai to kindergartens and primary schools across Wellington, Porirua, and Hutt Valley. This includes fruit, veggies, dairy, bread, cold cuts, popcorn and other snacks.
-        </p>
-        <p class="text-gray-700 leading-relaxed">
-          A well fed child is better able to engage, focus and connect with those around them. Kai is also taken home by whānau to make meals through the week, acting as an equaliser so every tamariki has the chance to thrive.
-        </p>
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
+  <section class="dsg-hero">
+    <div class="dsg-hero-img" style={`background-image: url('${heroImage.src}');`}>
+      <div class="dsg-hero-overlay"></div>
+      <div class="dsg-hero-content">
+        <span class="dsg-badge">Wellington, Porirua &amp; Hutt Valley</span>
+        <p class="dsg-eyebrow">Our programmes</p>
+        <h1>Do Some Good</h1>
+        <p class="dsg-hero-text">Fresh, healthy kai for tamariki in local schools and kindergartens.</p>
+        <div class="dsg-buttons">
+          <a href="/sponsor-a-school/" class="dsg-btn is-primary" rel="prefetch">Sponsor a school</a>
+          <a href="/volunteer/" class="dsg-btn is-light" rel="prefetch">Volunteer with us</a>
+        </div>
       </div>
     </div>
-  </Section>
+  </section>
 
-  <!-- HOW DO WE DO IT -->
-  <Section>
-    <div class="grid gap-10 md:grid-cols-2 items-center">
-      <div class="md:order-2">
-        <img
-          src={thumbnails["4"]?.src}
-          alt="Do Some Good volunteers"
-          class="rounded-2xl w-full h-80 object-cover"
-        />
+  <!-- =====================================================
+       KEY FACTS
+       ===================================================== -->
+  <section class="dsg-facts" aria-label="Do Some Good in numbers">
+    <div class="dsg-fact">
+      <strong>13</strong>
+      <span>schools &amp; kindergartens</span>
+    </div>
+    <div class="dsg-fact">
+      <strong>Every week</strong>
+      <span>fresh kai delivered</span>
+    </div>
+    <div class="dsg-fact">
+      <strong>8+ years</strong>
+      <span>feeding tamariki</span>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       WHAT WE DO
+       ===================================================== -->
+  <section class="dsg-split">
+    <img src={kaiImage.src} alt="The Do Some Good team packing boxes of kai" class="dsg-split-img" loading="lazy" />
+    <div class="dsg-split-text">
+      <p class="dsg-label">What we do</p>
+      <h2>Kai that tamariki want to eat</h2>
+      <p>
+        We deliver fresh and tasty kai to kindergartens and primary schools across Wellington, Porirua, and Hutt Valley.
+      </p>
+      <ul class="dsg-chips" aria-label="What we deliver">
+        <li>Fruit</li>
+        <li>Veggies</li>
+        <li>Dairy</li>
+        <li>Bread</li>
+        <li>Cold cuts</li>
+        <li>Popcorn &amp; snacks</li>
+      </ul>
+      <p>
+        A well fed child is better able to engage, focus and connect with those around them. Kai is also taken home by wh&amacr;nau to make meals through the week, acting as an equaliser so every tamariki has the chance to thrive.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       HOW WE DO IT
+       ===================================================== -->
+  <section class="dsg-split is-reversed">
+    <img src={partnersImage.src} alt="Volunteers planting a garden with tamariki" class="dsg-split-img" loading="lazy" />
+    <div class="dsg-split-text">
+      <p class="dsg-label">How we do it</p>
+      <h2>Together with local businesses</h2>
+      <p>
+        We work with corporate partners and donors to deliver our programme, giving the business community the chance to be part of a concerted effort to build well connected communities.
+      </p>
+      <p>
+        Our partners also volunteer their time at our schools, a real highlight for both teams and tamariki, who often get to muck in and help with the fun jobs on the day.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       QUOTE
+       ===================================================== -->
+  <section class="dsg-quote">
+    <div class="dsg-quote-card">
+      <img src={teamImage.src} alt="The Do Some Good team with volunteers" class="dsg-quote-img" loading="lazy" />
+      <figure>
+        <svg class="dsg-quote-mark" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9.8 6.4 2.4 19.2 0l2 5.2C14 7.4 10.6 11.4 10.2 17.6H20V36H0zm28 0V22C28 9.8 34.4 2.4 47.2 0l2 5.2c-7.2 2.2-10.6 6.2-11 12.4H48V36H28z" /></svg>
+        <blockquote>
+          The work we do makes me feel proud, providing healthy food for kids and families that might otherwise have gone without.
+        </blockquote>
+        <figcaption>Jordan, Do Some Good delivery</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       OUR STORY
+       ===================================================== -->
+  <section class="dsg-story">
+    <div class="dsg-section-head">
+      <p class="dsg-label">Our story</p>
+      <h2>It started with a loaf of bread</h2>
+      <p>
+        A teacher-aide at Arakura School was bringing in a loaf of bread every day to make toast for tamariki. That conversation became Do Some Good.
+      </p>
+    </div>
+    <ol class="dsg-timeline">
+      <li>
+        <span class="dsg-step">1</span>
+        <h3>Arakura School</h3>
+        <p>Our very first Do Some Good school, with weekly trips into Wainuiomata to deliver kai.</p>
+      </li>
+      <li>
+        <span class="dsg-step">2</span>
+        <h3>Word spreads</h3>
+        <p>Porirua School, Hampton Hill School and Tui Park Kindergarten join the programme.</p>
+      </li>
+      <li>
+        <span class="dsg-step">3</span>
+        <h3>2020 lockdown</h3>
+        <p>5 more schools come on board, and we deliver around 190 food hampers to wh&amacr;nau each week.</p>
+      </li>
+      <li>
+        <span class="dsg-step">4</span>
+        <h3>Today</h3>
+        <p>13 schools and kindergartens, plus Do Good days with volunteers from the business community.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- =====================================================
+       WE NEED YOUR HELP
+       ===================================================== -->
+  <section class="dsg-help">
+    <div class="dsg-help-inner">
+      <div class="dsg-section-head">
+        <p class="dsg-label">We need your help</p>
+        <h2>Help us keep the kai coming</h2>
+        <p>
+          Our food support programme has felt the impact of the cost of living crisis, with less funding available and increased need in the community.
+        </p>
       </div>
-      <div class="md:order-1">
-        <p class="text-orange-500 text-sm font-semibold uppercase tracking-wide mb-2">
-          How do we do it?
-        </p>
-        <p class="text-gray-700 leading-relaxed mb-4">
-          We work with corporate partners and donors to deliver our programme, giving the business community the chance to be part of a concerted effort to build well connected communities.
-        </p>
-        <p class="text-gray-700 leading-relaxed">
-          Our partners also volunteer their time at our schools, a real highlight for both teams and tamariki, who often get to muck in and help with the fun jobs on the day.
-        </p>
+      <div class="dsg-help-grid">
+        <div class="dsg-help-card">
+          <span class="dsg-help-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" /></svg>
+          </span>
+          <h3>Sponsor a school</h3>
+          <p>{entry.data.sponsorASchoolDescription}</p>
+          <a href="/sponsor-a-school/" class="dsg-btn is-primary" rel="prefetch">Sponsor a school</a>
+        </div>
+        <div class="dsg-help-card">
+          <span class="dsg-help-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6a5 5 0 1 1 7.5 6.6z" /></svg>
+          </span>
+          <h3>Volunteer</h3>
+          <p>{entry.data.volunteerDescription}</p>
+          <a href="/volunteer/" class="dsg-btn is-dark" rel="prefetch">Volunteer with us</a>
+        </div>
       </div>
-    </div>
-  </Section>
-
-  <!-- WE NEED YOUR HELP -->
-  <Section class="text-center">
-    <div class="max-w-2xl mx-auto">
-      <p class="text-orange-500 text-sm font-semibold uppercase tracking-wide mb-2">
-        We need your help!
-      </p>
-      <p class="text-gray-700 leading-relaxed mb-4">
-        Our food support programme has felt the impact of the cost of living crisis, with less funding available and increased need in the community.
-      </p>
-      <p class="text-gray-700 leading-relaxed mb-4">
-        If you are, or know of, a business or individual able to give back and make a difference for our tamariki and their whānau, please get in touch.
-      </p>
-      <p class="text-gray-700 leading-relaxed">
-        You can reach our Operations Manager, Leigh Keown, at
-        <a href="mailto:hello@vsctrust.org.nz" class="underline hover:text-orange-500">hello@vsctrust.org.nz</a>.
+      <p class="dsg-help-contact">
+        Know a business that could help? Get in touch with Leigh Keown, our Operations Manager, at
+        <a href="mailto:hello@vsctrust.org.nz">hello@vsctrust.org.nz</a>.
       </p>
     </div>
-  </Section>
+  </section>
 
-  <!-- PHOTO ALBUM -->
-  <Section>
-    <div class="text-center mb-10">
-      <p class="text-orange-500 text-sm font-semibold uppercase tracking-wide mb-2">
-        Gallery
-      </p>
-      <h2 class="text-3xl font-bold text-gray-900">See more of our work</h2>
+  <!-- =====================================================
+       GALLERY + VIDEO
+       ===================================================== -->
+  <section class="dsg-gallery">
+    <div class="dsg-section-head">
+      <p class="dsg-label">Gallery</p>
+      <h2>Moments from our schools</h2>
     </div>
-    <Gallery imageData={images} thumbnails={thumbnails} client:visible />
-  </Section>
-
-  <Section>
     <video
       poster={poster.src}
       preload="none"
       controls
       muted
-      class="mx-auto w-full max-w-2xl rounded-3xl shadow-lg"
+      class="dsg-video"
     >
       <source src="/dosomegood/video.webm" type="video/webm" />
       <source src="/dosomegood/video.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>
-  </Section>
+    <Gallery imageData={images} thumbnails={thumbnails} client:visible />
+  </section>
 
-  <!-- WANT TO HELP -->
-  <Section>
-    <div class="text-center mb-12">
-      <h2 class="text-4xl font-bold text-gray-900">Want to help?</h2>
-      <div class="mx-auto mt-4 h-1 w-20 bg-orange-500"></div>
-    </div>
-    <div class="grid gap-6 lg:grid-cols-2 lg:gap-8">
-      <div class="flex flex-col bg-gray-50 rounded-2xl p-8 text-center">
-        <p class="text-gray-700 leading-relaxed mb-6">
-          {entry.data.sponsorASchoolDescription}
-        </p>
-        <div class="mx-auto mt-auto">
-          <AnchorButton
-            href="/sponsor-a-school/"
-            class="bg-orange-500 hover:bg-orange-600"
-            rel="prefetch">Sponsor a school</AnchorButton
-          >
-        </div>
-      </div>
-      <div class="flex flex-col bg-gray-50 rounded-2xl p-8 text-center">
-        <p class="text-gray-700 leading-relaxed mb-6">
-          {entry.data.volunteerDescription}
-        </p>
-        <div class="mx-auto mt-auto">
-          <AnchorButton href="/volunteer/" class="bg-gray-900 hover:bg-gray-800" rel="prefetch"
-            >Volunteer</AnchorButton
-          >
-        </div>
-      </div>
-    </div>
-  </Section>
-
-  <!-- SPONSORS & SUPPORTERS -->
-  <FullSection class="bg-gray-50 py-16">
-    <div class="text-center mb-8">
-      <h2 class="text-3xl font-bold text-gray-900">Sponsors</h2>
-      <div class="mx-auto mt-3 h-1 w-16 bg-orange-500"></div>
-    </div>
-    <Marquee
-      pauseOnHover
-      className="gap-10 [--duration:55s] [--gap:4rem]"
-      client:visible
-    >
+  <!-- =====================================================
+       SPONSORS & SUPPORTERS
+       ===================================================== -->
+  <section class="dsg-partners">
+    <p class="dsg-label">Thank you</p>
+    <h2>Our sponsors &amp; supporters</h2>
+    <Marquee pauseOnHover className="dsg-marquee [--duration:55s] [--gap:4rem]" client:visible>
       {
         sponsors.map(({ data: sponsor }) =>
           sponsor.website ? (
             <a href={sponsor.website} target="_blank" rel="noopener nofollow noreferrer">
-              <Image
-                src={sponsor.image as ImageMetadata}
-                height="64"
-                alt={sponsor.name!}
-                loading="eager"
-                class="mx-auto"
-              />
+              <Image src={sponsor.image as ImageMetadata} height="56" alt={sponsor.name!} loading="eager" class="dsg-logo" />
             </a>
           ) : (
             <div>
-              <Image
-                src={sponsor.image as ImageMetadata}
-                height="64"
-                alt={sponsor.name!}
-                loading="eager"
-                class="mx-auto"
-              />
+              <Image src={sponsor.image as ImageMetadata} height="56" alt={sponsor.name!} loading="eager" class="dsg-logo" />
             </div>
           ),
         )
       }
     </Marquee>
-  </FullSection>
-
-  <FullSection class="bg-gray-50 pb-16">
-    <div class="text-center mb-8">
-      <h2 class="text-3xl font-bold text-gray-900">Supporters</h2>
-      <div class="mx-auto mt-3 h-1 w-16 bg-orange-500"></div>
-    </div>
-    <Marquee
-      reverse
-      pauseOnHover
-      className="gap-10 [--duration:50s] [--gap:4rem]"
-      client:visible
-    >
+    <Marquee reverse pauseOnHover className="dsg-marquee [--duration:50s] [--gap:4rem]" client:visible>
       {
         supporters.map(({ data }) =>
           data.website ? (
             <a href={data.website} target="_blank" rel="noopener nofollow noreferrer">
-              <Image
-                src={data.image as ImageMetadata}
-                height="64"
-                alt={data.name!}
-                loading="eager"
-                class="mx-auto"
-              />
+              <Image src={data.image as ImageMetadata} height="56" alt={data.name!} loading="eager" class="dsg-logo" />
             </a>
           ) : (
             <div>
-              <Image
-                src={data.image as ImageMetadata}
-                height="64"
-                alt={data.name!}
-                loading="eager"
-                class="mx-auto"
-              />
+              <Image src={data.image as ImageMetadata} height="56" alt={data.name!} loading="eager" class="dsg-logo" />
             </div>
           ),
         )
       }
     </Marquee>
-  </FullSection>
+  </section>
 
 </Layout>
+
+<style>
+  /* ---------- shared ---------- */
+  .dsg-label {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f15a24;
+  }
+
+  .dsg-hero h1,
+  .dsg-split h2,
+  .dsg-story h2,
+  .dsg-help h2,
+  .dsg-gallery h2,
+  .dsg-partners h2 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #171717;
+  }
+
+  .dsg-split h2,
+  .dsg-story h2,
+  .dsg-help h2,
+  .dsg-gallery h2,
+  .dsg-partners h2 {
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  .dsg-section-head {
+    max-width: 42rem;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .dsg-section-head > p:not(.dsg-label) {
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #5b4a40;
+  }
+
+  .dsg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .dsg-btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .dsg-btn.is-primary { background: #f15a24; color: #fff; }
+  .dsg-btn.is-primary:hover { background: #d94a17; }
+  .dsg-btn.is-light { background: #fff; color: #171717; }
+  .dsg-btn.is-dark { background: #171717; color: #fff; }
+
+  /* ---------- hero ---------- */
+  .dsg-hero {
+    padding: 104px 20px 0;
+  }
+
+  .dsg-hero-img {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 600px;
+    overflow: hidden;
+    border-radius: 28px;
+    background-size: cover;
+    background-position: center 40%;
+  }
+
+  .dsg-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 14, 4, 0.78) 0%, rgba(30, 14, 4, 0.35) 40%, rgba(0, 0, 0, 0) 70%);
+  }
+
+  .dsg-hero-content {
+    position: relative;
+    max-width: 860px;
+    padding: 60px 60px 110px;
+    color: #fff;
+  }
+
+  .dsg-badge {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #f15a24;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .dsg-eyebrow {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ffe2d2;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .dsg-hero h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 0.95;
+    color: #fff;
+  }
+
+  .dsg-hero-text {
+    margin: 18px 0 0;
+    max-width: 30rem;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .dsg-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  /* ---------- facts ---------- */
+  .dsg-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 72rem;
+    margin: -50px auto 0;
+    padding: 0 40px;
+    position: relative;
+  }
+
+  .dsg-fact {
+    padding: 26px 24px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(120, 60, 20, 0.12);
+    text-align: center;
+  }
+
+  .dsg-fact strong {
+    display: block;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #f15a24;
+  }
+
+  .dsg-fact span {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #5b4a40;
+  }
+
+  /* ---------- split sections ---------- */
+  .dsg-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 96px 24px 0;
+  }
+
+  .dsg-split.is-reversed .dsg-split-img {
+    order: 2;
+  }
+
+  .dsg-split-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 28px;
+  }
+
+  .dsg-split-text > p:not(.dsg-label) {
+    margin: 18px 0 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #5b4a40;
+  }
+
+  .dsg-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .dsg-chips li {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fdf0e9;
+    font-size: 14px;
+    font-weight: 600;
+    color: #c2481c;
+  }
+
+  /* ---------- quote ---------- */
+  .dsg-quote {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 96px 24px 0;
+  }
+
+  .dsg-quote-card {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #fdf0e9;
+  }
+
+  .dsg-quote-img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+  }
+
+  .dsg-quote figure {
+    margin: 0;
+    padding: 48px 56px;
+  }
+
+  .dsg-quote-mark {
+    width: 44px;
+    height: 34px;
+    fill: #f15a24;
+  }
+
+  .dsg-quote blockquote {
+    margin: 18px 0 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.3;
+    color: #2b1a0e;
+  }
+
+  .dsg-quote figcaption {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c2481c;
+  }
+
+  /* ---------- story ---------- */
+  .dsg-story {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 96px 24px 0;
+  }
+
+  .dsg-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+  }
+
+  .dsg-timeline::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: #f7dfd2;
+  }
+
+  .dsg-timeline li {
+    position: relative;
+    padding: 0 8px;
+    text-align: center;
+  }
+
+  .dsg-step {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    background: #f15a24;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 0 0 6px #fff;
+  }
+
+  .dsg-timeline h3 {
+    margin: 18px 0 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #171717;
+  }
+
+  .dsg-timeline p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #6b5a50;
+  }
+
+  /* ---------- help ---------- */
+  .dsg-help {
+    margin-top: 96px;
+    padding: 88px 24px;
+    background: #fdf4ea;
+  }
+
+  .dsg-help-inner {
+    max-width: 64rem;
+    margin: 0 auto;
+  }
+
+  .dsg-help-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .dsg-help-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 34px;
+    border-radius: 26px;
+    background: #fff;
+  }
+
+  .dsg-help-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: #fdf0e9;
+  }
+
+  .dsg-help-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #f15a24;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dsg-help-card h3 {
+    margin: 20px 0 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171717;
+  }
+
+  .dsg-help-card p {
+    flex: 1;
+    margin: 10px 0 24px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #5b4a40;
+  }
+
+  .dsg-help-contact {
+    margin: 32px 0 0;
+    text-align: center;
+    font-size: 16px;
+    color: #5b4a40;
+  }
+
+  .dsg-help-contact a {
+    font-weight: 600;
+    color: #c2481c;
+    text-decoration: underline;
+  }
+
+  /* ---------- gallery ---------- */
+  .dsg-gallery {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 96px 24px 0;
+  }
+
+  .dsg-video {
+    display: block;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto 40px;
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ---------- partners ---------- */
+  .dsg-partners {
+    padding: 96px 0;
+    text-align: center;
+  }
+
+  .dsg-partners h2 {
+    margin-bottom: 40px;
+  }
+
+  .dsg-partners :global(.dsg-marquee) {
+    padding: 14px 0;
+  }
+
+  .dsg-partners :global(.dsg-logo) {
+    height: 56px;
+    width: auto;
+    filter: grayscale(1);
+    opacity: 0.7;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+
+  .dsg-partners :global(.dsg-logo:hover) {
+    filter: none;
+    opacity: 1;
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width: 900px) {
+    .dsg-split,
+    .dsg-quote-card,
+    .dsg-help-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dsg-split { gap: 32px; padding-top: 72px; }
+    .dsg-split.is-reversed .dsg-split-img { order: 0; }
+    .dsg-timeline { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+    .dsg-timeline::before { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .dsg-hero { padding: 88px 12px 0; }
+    .dsg-hero-img { min-height: 560px; border-radius: 22px; }
+    .dsg-hero-content { padding: 28px 24px 32px; }
+    .dsg-hero-text { font-size: 18px; }
+    .dsg-facts { gap: 8px; margin-top: 16px; padding: 0 12px; }
+    .dsg-fact { padding: 16px 6px; border-radius: 16px; box-shadow: none; background: #fdf0e9; }
+    .dsg-fact strong { font-size: 19px; }
+    .dsg-fact span { font-size: 12px; line-height: 1.3; }
+    .dsg-quote figure { padding: 32px 26px; }
+    .dsg-quote-img { min-height: 220px; }
+    .dsg-timeline { grid-template-columns: 1fr; }
+    .dsg-help { padding: 64px 20px; }
+    .dsg-help-card { padding: 26px; }
+  }
+</style>
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap');
+</style>
