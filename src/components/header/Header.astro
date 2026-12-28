@@ -198,4 +198,42 @@ const isHome = pathname === "/";
   #site-header.site-header--light .dropdown-panel a * {
     color: #171717 !important;
   }
+
+  /* Dropdown menu items */
+  #site-header .dropdown-panel .nav-item:hover,
+  #site-header .dropdown-panel .nav-item:focus,
+  #site-header .dropdown-panel .nav-item.is-active {
+    background: #fdf0e9;
+  }
+  #site-header .dropdown-panel .nav-icon {
+    background: #fdf0e9;
+    transition: background 0.2s ease;
+  }
+  #site-header .dropdown-panel a .nav-icon,
+  #site-header .dropdown-panel a .nav-icon * {
+    color: #f15a24 !important;
+  }
+  #site-header .dropdown-panel .nav-item:hover .nav-icon,
+  #site-header .dropdown-panel .nav-item.is-active .nav-icon {
+    background: #ffffff;
+  }
+  #site-header .dropdown-panel a .nav-desc {
+    color: #7a6a60 !important;
+  }
+  #site-header .dropdown-panel a.nav-item:hover .nav-title {
+    color: #c2481c !important;
+  }
+  #site-header .dropdown-panel .nav-child {
+    border-left: 2px solid #f7dfd2;
+    border-radius: 0 12px 12px 0;
+  }
+  #site-header .dropdown-panel .nav-logo img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+  #site-header .dropdown-panel .nav-child .nav-icon {
+    width: 32px;
+    height: 32px;
+  }
 </style>

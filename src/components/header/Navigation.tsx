@@ -38,7 +38,7 @@ export function Navigation({ pathname }: { pathname: string }) {
           <NavigationMenuItem key={menu}>
             <NavigationMenuTrigger>{menu}</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className={cn("dropdown-panel w-max space-y-1.5 p-3")}>
+              <ul className={cn("dropdown-panel w-max min-w-[320px] space-y-1 p-2.5")}>
                 {menuLinks[menu].map((link) => (
                   <Fragment key={link.title}>
                     <ListItem
@@ -46,6 +46,7 @@ export function Navigation({ pathname }: { pathname: string }) {
                       href={link.href}
                       pathname={pathname}
                       Icon={link.icon}
+                      isLogo={link.logo}
                     >
                       {link.description}
                     </ListItem>
@@ -56,7 +57,7 @@ export function Navigation({ pathname }: { pathname: string }) {
                         href={child.href}
                         pathname={pathname}
                         Icon={child.icon}
-                        className="ml-9 border-l border-stone-200 py-1 pl-3"
+                        className="nav-child ml-8 py-1.5"
                       >
                         {child.description}
                       </ListItem>
@@ -94,17 +95,20 @@ interface ListItemProps extends ComponentPropsWithoutRef<"a"> {
   Icon: LucideIcon | Icon | (() => JSX.Element);
   pathname: string;
   title: string;
+  isLogo?: boolean;
 }
 
-const ListItem = forwardRef<ElementRef<"a">, ListItemProps>(({ className, title, children, href, pathname, Icon, ...props }, ref) => {
+const ListItem = forwardRef<ElementRef<"a">, ListItemProps>(({ className, title, children, href, pathname, Icon, isLogo, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a ref={ref} href={href} className={cn("group flex select-none items-center gap-3 space-y-1 rounded-md px-3 py-1.5 no-underline outline-none transition-colors hover:bg-stone-100 focus:bg-stone-100", className, href && pathname.startsWith(href) && "bg-stone-100")} rel="prefetch" {...props}>
-          <Icon className={"size-6"} />
+        <a ref={ref} href={href} className={cn("nav-item group flex select-none items-center gap-3.5 rounded-xl px-3 py-2.5 no-underline outline-none transition-colors", className, href && pathname.startsWith(href) && "is-active")} rel="prefetch" {...props}>
+          <span className={cn("nav-icon flex size-10 shrink-0 items-center justify-center rounded-xl", isLogo && "nav-logo")}>
+            <Icon className={"size-6"} />
+          </span>
           <div>
-            <div className="font-semibold leading-none">{title}</div>
-            <span className="text-base">{children}</span>
+            <div className="nav-title font-semibold leading-tight">{title}</div>
+            <span className="nav-desc block text-sm leading-snug">{children}</span>
           </div>
         </a>
       </NavigationMenuLink>

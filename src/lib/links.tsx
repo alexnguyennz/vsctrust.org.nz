@@ -1,5 +1,4 @@
 import {
-  PersonStanding,
   HeartHandshake,
   HandCoins,
   Megaphone,
@@ -7,21 +6,20 @@ import {
 } from "lucide-react";
 import {
   IconBackpack,
-  IconFriends,
-  IconWriting,
+  IconUsersGroup,
+  IconShieldCheck,
+  IconNews,
+  IconMapPin,
   type Icon,
 } from "@tabler/icons-react";
-import {
-  DoSomeGood,
-  Take10,
-  Take10Auckland,
-} from "@/components/ProgrammeLogos.tsx";
+import { DoSomeGood, Take10 } from "@/components/ProgrammeLogos.tsx";
 
 interface MenuLink {
   title: string;
   href: string;
   description: string;
   icon: LucideIcon | Icon | (() => JSX.Element);
+  logo?: boolean;
   children?: {
     title: string;
     href: string;
@@ -39,46 +37,48 @@ export const menuLinks: MenuLinks = {
     {
       title: "The Team",
       href: "/team/",
-      description: "Meet the team",
-      icon: PersonStanding,
+      description: "The people running our programmes",
+      icon: IconUsersGroup,
     },
     {
       title: "The Trust",
       href: "/trust/",
-      description: "Our people behind the scenes",
-      icon: IconFriends,
+      description: "Meet our trustees",
+      icon: IconShieldCheck,
     },
     {
       title: "News",
       href: "/news/",
-      description: "Stay up-to-date",
-      icon: IconWriting,
+      description: "Stories and updates",
+      icon: IconNews,
     },
   ],
   "Our Work": [
     {
       title: "Do Some Good",
       href: "/dosomegood/",
-      description: "Helping tamariki in need",
+      description: "Kai for tamariki in local schools",
       icon: DoSomeGood,
+      logo: true,
     },
     {
       title: "Take 10",
       href: "/take10/",
-      description: "Late-night safe zone",
+      description: "A free late-night safe space",
       icon: Take10,
+      logo: true,
       children: [
         {
           title: "Take 10 Wellington",
           href: "/take10-wellington/",
-          description: "Late-night safe zone",
-          icon: Take10,
+          description: "Courtenay Place",
+          icon: IconMapPin,
         },
         {
           title: "Take 10 Auckland",
           href: "/take10-auckland/",
-          description: "Late-night safe zone",
-          icon: Take10Auckland,
+          description: "Te Wharekura, Quay Street",
+          icon: IconMapPin,
         },
       ],
     },
@@ -87,7 +87,7 @@ export const menuLinks: MenuLinks = {
     {
       title: "Support Us",
       href: "/support-us/",
-      description: "Support what we do",
+      description: "Donate and help us grow",
       icon: HandCoins,
     },
     {
