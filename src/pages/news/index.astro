@@ -2,8 +2,9 @@
 import { getCollection } from "astro:content";
 
 import Layout from "@/components/layouts/Layout.astro";
-import Section from "@/components/layouts/section.astro";
 
+import NewsHero from "@/components/pages/news/NewsHero.astro";
+import NewsFeatured from "@/components/pages/news/NewsFeatured.astro";
 import NewsGrid from "@/components/pages/news/NewsGrid.astro";
 import NewsCard from "@/components/pages/news/NewsCard.astro";
 import Pagination from "@/components/pages/news/Pagination.astro";
@@ -12,61 +13,52 @@ const posts = (await getCollection("posts", ({ data }) => data.published)).sort(
   (a, b) => Number(b.data.date) - Number(a.data.date),
 );
 
+// The newest story is featured; the next 9 fill the grid.
+// Older stories continue on /news/2/, /news/3/... (see [page].astro).
+const PAGE_SIZE = 9;
+const [latest, ...rest] = posts;
+const lastPage = Math.max(1, Math.ceil(rest.length / PAGE_SIZE));
+
 const title = "News";
 ---
 
 <Layout title={title}>
+  <NewsHero overlap />
 
-  <!-- =====================================================
-       NEWS HERO
-       ===================================================== -->
+  <div class="news-page">
+    {latest && <NewsFeatured post={latest} />}
 
-  <section class="w-full bg-[#FDF4EA] pb-14 pt-28 sm:pt-32 lg:pb-16 lg:pt-36">
+    <h2 class="news-section-title">More stories</h2>
 
-    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+    <NewsGrid>
+      {rest.slice(0, PAGE_SIZE).map((post) => <NewsCard post={post} />)}
+    </NewsGrid>
 
-      <div class="mb-5 flex items-center gap-4">
-
-        <span
-          class="text-sm font-bold uppercase tracking-[0.18em] text-orange-500"
-        >
-          Our News
-        </span>
-
-        <span class="h-px w-12 bg-orange-500"></span>
-
-      </div>
-
-      <h1
-        class="text-4xl font-bold leading-[1.05] tracking-tight text-gray-950 sm:text-5xl"
-      >
-        Latest News &amp; Updates
-      </h1>
-
-      <p class="mt-4 max-w-xl text-lg leading-relaxed text-gray-700">
-        Stay up to date with what's happening at Vulnerable Support
-        Charitable Trust.
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       NEWS GRID
-       ===================================================== -->
-
-  <div class="bg-white">
-
-    <Section class="space-y-6">
-      <NewsGrid>
-        {posts.slice(0, 8).map((post) => <NewsCard post={post} />)}
-      </NewsGrid>
-
-      <Pagination nextUrl="/news/2/" />
-    </Section>
-
+    <Pagination nextUrl={lastPage > 1 ? "/news/2/" : undefined} current={1} last={lastPage} />
   </div>
-
 </Layout>
+
+<style>
+  .news-page {
+    position: relative;
+    max-width: 72rem;
+    margin: -130px auto 0;
+    padding: 0 24px 96px;
+  }
+
+  .news-page :global(.news-featured) {
+    box-shadow: 0 24px 60px rgba(120, 60, 20, 0.12);
+  }
+
+  @media (max-width: 700px) {
+    .news-page { margin-top: -80px; }
+  }
+
+  .news-section-title {
+    margin: 64px 0 24px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #171717;
+  }
+</style>

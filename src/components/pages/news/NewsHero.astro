@@ -1,0 +1,74 @@
+---
+interface Props {
+  page?: number;
+  overlap?: boolean;
+}
+const { page, overlap = false } = Astro.props;
+---
+
+<section class:list={["news-hero", { "has-overlap": overlap }]}>
+  <div class="news-hero-inner">
+    <p class="news-hero-eyebrow">Our News</p>
+    <h1>News &amp; stories</h1>
+    <p class="news-hero-sub">
+      Moments, updates and good news from Take 10 and Do Some Good{page && page > 1 ? ` \u00b7 Page ${page}` : ""}
+    </p>
+  </div>
+</section>
+
+<style>
+  .news-hero {
+    background: #fdf4ea;
+    padding: 120px 24px 48px;
+    text-align: center;
+  }
+
+  .news-hero.has-overlap {
+    padding-bottom: 170px;
+  }
+
+  .news-hero-inner {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+
+  .news-hero-eyebrow {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #f97316;
+  }
+
+  .news-hero h1 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(46px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #171717;
+  }
+
+  .news-hero-sub {
+    margin: 16px auto 0;
+    max-width: 40rem;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #5b4a40;
+  }
+
+  @media (min-width: 1024px) {
+    .news-hero { padding-top: 140px; }
+  }
+
+  @media (max-width: 700px) {
+    .news-hero.has-overlap { padding-bottom: 110px; }
+  }
+</style>
+
+<style is:global>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap');
+</style>

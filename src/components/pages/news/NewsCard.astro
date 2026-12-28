@@ -1,42 +1,149 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
+import { postSummary, formatDate, customImages } from "@/lib/excerpt";
 
 interface Props {
   post: CollectionEntry<"posts">;
 }
 
 const { post } = Astro.props;
+const href = `/news/${post.id}/`;
+const customImage = customImages[post.id];
+const summary = postSummary(post.id, post.body, 120);
 ---
 
-<article class="flex flex-col">
-  <a
-    href={`/news/${post.id}/`}
-    rel="prefetch"
-    class="group overflow-hidden rounded-3xl"
-  >
-    <Image
-      src={post.data.image}
-      width={650}
-      alt={post.data.title}
-      transition:name={`news-image-${post.id}`}
-      class="mx-auto aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
-    />
-  </a>
+<article class="news-card group">
+  <a href={href} rel="prefetch" class="news-card-link" aria-label={post.data.title}></a>
 
-  <div class="mt-0 flex flex-1 flex-col text-center">
-    <h3 class="mb-1 mt-3 line-clamp-2 text-base font-semibold leading-snug">
-      <a href={`/news/${post.id}/`}>{post.data.title}</a>
-    </h3>
-    <p class="mt-auto text-sm text-gray-600">
-      {
-        new Date(post.data.date).toLocaleDateString("en-NZ", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
-      }
-    </p>
+  <div class="news-card-img">
+    {
+      customImage ? (
+        <img src={customImage} alt="" loading="lazy" />
+      ) : (
+        <Image
+          src={post.data.image}
+          width={650}
+          alt=""
+          transition:name={`news-image-${post.id}`}
+        />
+      )
+    }
+  </div>
+
+  <div class="news-card-body">
+    <p class="news-card-date">{formatDate(post.data.date)}</p>
+    <h3 class="news-card-title">{post.data.title}</h3>
+    {summary && <p class="news-card-text">{summary}</p>}
+    <span class="news-card-more">
+      Read story
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </span>
   </div>
 </article>
 
+<style>
+  .news-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #f3e4da;
+    border-radius: 24px;
+    background: #fff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(120, 60, 20, 0.1);
+  }
+
+  .news-card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .news-card-img {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #fdf0e9;
+  }
+
+  .news-card-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .news-card:hover .news-card-img :global(img) {
+    transform: scale(1.04);
+  }
+
+  .news-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 24px 24px;
+  }
+
+  .news-card-date {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c2481c;
+  }
+
+  .news-card-title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #171717;
+  }
+
+  .news-card-text {
+    display: -webkit-box;
+    margin: 10px 0 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #6b5a50;
+  }
+
+  .news-card-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #f15a24;
+  }
+
+  .news-card-more svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s ease;
+  }
+
+  .news-card:hover .news-card-more svg {
+    transform: translateX(4px);
+  }
+</style>
