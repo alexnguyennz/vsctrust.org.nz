@@ -2,11 +2,11 @@
 import { getCollection } from "astro:content";
 
 import Layout from "@/components/layouts/Layout.astro";
-import TeamMember from "@/components/pages/team/TeamMember.astro";
+import TeamCard from "@/components/pages/team/TeamCard.astro";
 import { Image } from "astro:assets";
 import teamIllustration from "@/assets/img/team-illustration.png";
 
-const trustMembers = (await getCollection("team")).sort(
+const teamMembers = (await getCollection("team")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
@@ -52,8 +52,8 @@ const title = "The Team";
         <p
           class="mt-6 max-w-md text-lg leading-relaxed text-gray-700 sm:text-xl"
         >
-          The people behind Vulnerable Support Charitable Trust, working
-          together to strengthen our communities.
+          Meet the people who keep Take 10 and Do Some Good running,
+          alongside our amazing volunteers.
         </p>
 
       </div>
@@ -70,7 +70,7 @@ const title = "The Team";
           class="w-full max-w-lg object-contain"
         />
 
-        <p class="team-note mt-2 text-center text-base text-gray-800 sm:text-lg">
+        <p class="team-note mt-2 text-center text-gray-800">
           A stronger tomorrow together
         </p>
 
@@ -113,60 +113,38 @@ const title = "The Team";
 
 
   <!-- =====================================================
-       DEDICATED PEOPLE. REAL IMPACT.
-       ===================================================== -->
-
-  <section class="bg-white">
-
-    <div class="mx-auto max-w-3xl px-6 pt-10 text-center lg:pt-14">
-
-      <div class="mb-4 flex items-center justify-center gap-4">
-        <span class="h-px w-10 bg-orange-500"></span>
-        <span class="text-sm font-bold uppercase tracking-[0.18em] text-orange-500">
-          Our Team
-        </span>
-        <span class="h-px w-10 bg-orange-500"></span>
-      </div>
-
-      <h2 class="text-3xl font-bold text-gray-950 sm:text-4xl">
-        Dedicated people. Real impact.
-      </h2>
-
-      <p class="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-gray-600">
-        Our team is made up of passionate, committed people who care deeply
-        about creating safer, stronger and more inclusive communities.
-      </p>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
        TEAM MEMBERS
        ===================================================== -->
 
   <section class="bg-white">
-
-    <div class="mx-auto max-w-6xl px-6 pb-20 pt-8 lg:px-10 lg:pt-12">
-
-      {
-        trustMembers.map((trust) => (
-          <TeamMember
-            trust={trust}
-            category="team"
-          />
-        ))
-      }
-
+    <div class="team-grid mx-auto max-w-6xl px-6 pt-4 lg:px-10">
+      {teamMembers.map((member) => <TeamCard member={member} />)}
     </div>
+  </section>
 
+
+  <!-- =====================================================
+       JOIN US
+       ===================================================== -->
+
+  <section class="team-join">
+    <div class="team-join-card">
+      <h2>Want to be part of the team?</h2>
+      <p>Our volunteers are the heart of everything we do.</p>
+      <div class="team-join-buttons">
+        <a href="/volunteer/" class="team-join-btn is-primary">Become a volunteer</a>
+        <a href="/trust/" class="team-join-btn">Meet our trustees</a>
+      </div>
+    </div>
   </section>
 
 </Layout>
 
 
 <style is:global>
+
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap');
+
 
   html {
     scroll-behavior: smooth;
@@ -182,7 +160,77 @@ const title = "The Team";
   }
 
   .team-note {
-    font-family: 'Dancing Script', cursive;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 22px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+
+  .team-join {
+    padding: 80px 24px 96px;
+  }
+
+  .team-join-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    border-radius: 28px;
+    background: #fdf0e9;
+    text-align: center;
+  }
+
+  .team-join-card h2 {
+    margin: 0;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .team-join-card p {
+    margin: 12px 0 28px;
+    color: #555;
+    font-size: 17px;
+  }
+
+  .team-join-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .team-join-btn {
+    display: inline-flex;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #171717;
+    background: #fff;
+    border: 1.5px solid #171717;
+    transition: transform 0.2s ease;
+  }
+
+  .team-join-btn.is-primary {
+    background: #f15a24;
+    border-color: #f15a24;
+    color: #fff;
+  }
+
+  .team-join-btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  @media (max-width: 860px) {
+    .team-grid { grid-template-columns: 1fr; }
   }
 
 
