@@ -7,37 +7,52 @@ import RadioFeature from "@/components/pages/home/RadioFeature.astro";
 <div class="take10-page">
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero-image" style="background-image: url('/img/news/take10/take10-hero.jpg');">
-      <div class="hero-overlay">
-        <div class="hero-content">
-          <span class="hero-badge">Every Friday &amp; Saturday night</span>
-          <p class="eyebrow">VULNERABLE SUPPORT CHARITABLE TRUST</p>
-          <h1>Take 10</h1>
-          <p class="hero-tagline">
-            Creating a safe space to pause, rest and feel supported.
-          </p>
-        </div>
+  <section class="t10-hero">
+    <div class="t10-hero-img" style="background-image: url('/img/news/take10/take10-hero.jpg');"></div>
+    <div class="t10-hero-overlay"></div>
+    <div class="t10-hero-content">
+      <span class="t10-live"><span class="t10-live-dot"></span>Every Friday &amp; Saturday &middot; 10pm&ndash;3am</span>
+      <h1 class="take10-font">Take <span>10</span></h1>
+      <p class="t10-hero-text">A free, safe space to pause, rest and feel supported on a night out.</p>
+      <div class="t10-buttons">
+        <a href="#find-us" class="t10-btn is-primary">Find us tonight</a>
+        <a href="/volunteer/" class="t10-btn is-ghost" rel="prefetch">Volunteer with us</a>
       </div>
     </div>
   </section>
 
 
+  <!-- KEY FACTS -->
+  <div class="t10-night is-light">
+  <section class="t10-facts" id="t10-facts" aria-label="Take 10 in numbers">
+    <div class="stat-item">
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg></p>
+          <p class="stat-number">Trained</p>
+          <p class="stat-label">Volunteers on every shift</p>
+        </div>
+    <div class="stat-item">
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></svg></p>
+          <p class="stat-number">Fri &amp; Sat</p>
+          <p class="stat-label">10pm to 3am</p>
+        </div>
+    <div class="stat-item">
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg></p>
+          <p class="stat-number">2</p>
+          <p class="stat-label">Cities: Wellington &amp; Auckland</p>
+        </div>
+    <div class="stat-item">
+          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></svg></p>
+          <p class="stat-number">100%</p>
+          <p class="stat-label">Free, safe &amp; non-judgemental</p>
+        </div>
+  </section>
+
+
   <!-- INTRODUCTION -->
-  <section class="intro">
-    <div class="intro-dot dot-1"></div>
-    <div class="intro-dot dot-2"></div>
-    <div class="intro-dot dot-3"></div>
-    <div class="intro-dot dot-4"></div>
-    <div class="intro-dot dot-5"></div>
-
-    <p class="section-label">TAKE 10</p>
-
-    <h2>A safe space when you need it.</h2>
-
-    <div class="intro-divider"></div>
-
-    <p class="intro-text">
+  <section class="t10-intro">
+    <p class="section-label">Take 10</p>
+    <h2>A safe space when you need it</h2>
+    <p>
       Take 10 provides a welcoming and supportive space for people
       who need a moment to pause, rest, reconnect and feel safe
       while out in the city.
@@ -45,42 +60,8 @@ import RadioFeature from "@/components/pages/home/RadioFeature.astro";
   </section>
 
 
-  <!-- STATS -->
-  <section class="stats">
-    <div class="stats-inner">
-      <div class="stats-grid">
-
-        <div class="stat-item">
-          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-17.87a4 4 0 0 1 0 7.75M21 21v-2a4 4 0 0 0-3-3.85"/></svg></p>
-          <p class="stat-number">Trained</p>
-          <p class="stat-label">Volunteers on every shift</p>
-        </div>
-
-        <div class="stat-item">
-          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3h.393a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 2.992z"/></svg></p>
-          <p class="stat-number">Fri &amp; Sat</p>
-          <p class="stat-label">10pm to 3am</p>
-        </div>
-
-        <div class="stat-item">
-          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0"/></g></svg></p>
-          <p class="stat-number">2</p>
-          <p class="stat-label">Cities: Wellington &amp; Auckland</p>
-        </div>
-
-        <div class="stat-item">
-          <p class="stat-icon"><svg class="stat-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 12.572L12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/></svg></p>
-          <p class="stat-number">100%</p>
-          <p class="stat-label">Free, safe &amp; non-judgemental</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
   <!-- FIND US -->
-  <section class="find-us" aria-labelledby="find-us-title">
+  <section class="find-us" id="find-us" aria-labelledby="find-us-title">
     <h2 id="find-us-title" class="sr-only">Where to find us</h2>
     <div class="find-grid">
       <div class="find-card">
@@ -185,6 +166,8 @@ import RadioFeature from "@/components/pages/home/RadioFeature.astro";
 
   </section>
 
+
+</div>
 
   <!-- RADIO -->
   <div class="radio-slot">
@@ -1009,4 +992,313 @@ import RadioFeature from "@/components/pages/home/RadioFeature.astro";
 
   }
 
+
+
+  /* ===== Take 10 night theme ===== */
+  .t10-hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #0d0b18;
+  }
+  .t10-hero-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center 60%;
+    transform: scale(1.04);
+    animation: t10-zoom 18s ease-out forwards;
+  }
+  @keyframes t10-zoom { to { transform: scale(1); } }
+  .t10-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(13, 11, 24, 0.7) 0%, rgba(13, 11, 24, 0) 22%),
+      linear-gradient(to top, #0d0b18 0%, rgba(13, 11, 24, 0.85) 22%, rgba(13, 11, 24, 0.2) 60%, rgba(13, 11, 24, 0) 100%),
+      radial-gradient(ellipse at 15% 90%, rgba(249, 159, 30, 0.28), rgba(249, 159, 30, 0) 55%);
+  }
+  .t10-hero-content {
+    position: relative;
+    width: 100%;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 0 40px 150px;
+    color: #fff;
+  }
+  .t10-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px 9px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .t10-live-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #f99f1e;
+  }
+  .t10-live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 999px;
+    border: 2px solid #f99f1e;
+    animation: t10-pulse 1.8s ease-out infinite;
+  }
+  @keyframes t10-pulse {
+    from { transform: scale(0.5); opacity: 1; }
+    to { transform: scale(1.6); opacity: 0; }
+  }
+  .t10-hero h1 {
+    margin: 22px 0 0;
+    font-size: clamp(76px, 13vw, 190px);
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .t10-hero h1 span {
+    color: #f99f1e;
+    text-shadow: 0 0 40px rgba(249, 159, 30, 0.55);
+  }
+  .t10-hero-text {
+    margin: 22px 0 0;
+    max-width: 32rem;
+    font-size: 21px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .t10-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .t10-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .t10-btn:hover { transform: translateY(-2px); text-decoration: none; }
+  .t10-btn.is-primary {
+    background: #f15a24;
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(241, 90, 36, 0.45);
+  }
+  .t10-btn.is-primary:hover { box-shadow: 0 14px 40px rgba(241, 90, 36, 0.6); }
+  .t10-btn.is-ghost {
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    color: #fff;
+  }
+  .t10-btn.is-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+  .t10-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    width: 26px;
+    height: 42px;
+    margin-left: -13px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+  }
+  .t10-scroll span {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    margin-left: -2px;
+    border-radius: 4px;
+    background: #fff;
+    animation: t10-scroll 1.6s ease-in-out infinite;
+  }
+  @keyframes t10-scroll {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(14px); opacity: 0; }
+  }
+
+  /* the dark "night" part of the page */
+  .t10-night {
+    position: relative;
+    background: #0d0b18;
+    color: #fff;
+    overflow: hidden;
+  }
+  .t10-night::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1px 1px at 28% 42%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 66% 12%, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1px 1px at 82% 34%, rgba(255,255,255,0.45), transparent),
+      radial-gradient(1.5px 1.5px at 46% 62%, rgba(255,255,255,0.35), transparent),
+      radial-gradient(1px 1px at 90% 70%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 8% 80%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(ellipse at 85% 30%, rgba(241, 90, 36, 0.16), transparent 45%),
+      radial-gradient(ellipse at 10% 75%, rgba(249, 159, 30, 0.12), transparent 45%);
+    pointer-events: none;
+  }
+  .t10-night > * { position: relative; }
+
+  .t10-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 20px 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .t10-facts .stat-item {
+    padding: 34px 16px;
+    border: 0 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: transparent;
+    text-align: center;
+  }
+  .t10-facts .stat-item:last-child { border-right: 0 !important; }
+  .t10-facts .stat-icon,
+  .t10-facts .stat-number { color: #f99f1e !important; }
+  .t10-facts .stat-number { font-size: 32px; }
+  .t10-facts .stat-label { color: rgba(255, 255, 255, 0.7) !important; }
+
+  .t10-intro {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 96px 24px 0;
+    text-align: center;
+  }
+  .t10-intro .section-label { color: #f99f1e; }
+  .t10-intro h2 {
+    margin: 0;
+    text-wrap: balance;
+    font-family: 'Fredoka', 'Sora', sans-serif;
+    font-size: clamp(34px, 4.4vw, 56px);
+    font-weight: 600;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .t10-intro p:not(.section-label) {
+    margin: 18px 0 0;
+    font-size: 18px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .t10-night .find-us { padding-top: 48px; }
+  .t10-night .find-card {
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(6px);
+  }
+  .t10-night .find-city { color: #f99f1e !important; }
+  .t10-night .find-place { color: #fff !important; }
+  .t10-night .find-time { color: rgba(255, 255, 255, 0.65) !important; }
+  .t10-night .find-link { color: #f99f1e !important; }
+
+  .t10-night .help { background: transparent !important; padding-bottom: 110px; }
+  .t10-night .help-heading .section-label { color: #f99f1e !important; }
+  .t10-night .help-heading h2 {
+    text-wrap: balance;
+    font-family: 'Fredoka', 'Sora', sans-serif;
+    font-size: clamp(34px, 4.4vw, 56px);
+    font-weight: 600;
+    color: #fff !important;
+  }
+  .t10-night .help-intro,
+  .t10-night .help-card p,
+  .t10-night .help-note { color: rgba(255, 255, 255, 0.7) !important; }
+  .t10-night .help-card h3 { color: #f99f1e !important; }
+  .t10-night .help-image {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .t10-night .help-card:hover .help-image {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(249, 159, 30, 0.25);
+  }
+
+  .t10-dawn {
+    height: 120px;
+    background: linear-gradient(to bottom, #0d0b18, #fdf4ea);
+  }
+
+  .help-heading h2,
+  .locations-heading h2,
+  .involved-card h2 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .locations-heading h2 { font-size: clamp(32px, 4vw, 52px); }
+  .locations { background: #fdf4ea; }
+
+
+  /* ---- theme variants of the night section ---- */
+  .t10-night.is-light { background: #fdf4ea; color: #171717; }
+  .t10-night.is-light::before {
+    background-image:
+      radial-gradient(ellipse at 85% 20%, rgba(249, 159, 30, 0.18), transparent 45%),
+      radial-gradient(ellipse at 10% 70%, rgba(241, 90, 36, 0.12), transparent 45%);
+  }
+  .t10-night.is-light .t10-facts { border-top: 0; padding-top: 0; transform: translateY(-60px); margin-bottom: -60px; }
+  .t10-night.is-light .t10-facts { gap: 16px; z-index: 3; }
+  .t10-night.is-light { overflow: visible; }
+  .t10-night.is-light .t10-facts .stat-item {
+    border: 0 !important;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 18px 40px rgba(120, 60, 20, 0.12);
+  }
+  .t10-night.is-light .t10-facts .stat-number,
+  .t10-night.is-light .t10-facts .stat-icon { color: #f15a24 !important; }
+  .t10-night.is-light .t10-facts .stat-label { color: #6b5a50 !important; }
+  .t10-night.is-light .t10-intro h2,
+  .t10-night.is-light .help-heading h2 { color: #171717 !important; }
+  .t10-night.is-light .t10-intro p:not(.section-label),
+  .t10-night.is-light .help-intro,
+  .t10-night.is-light .help-card p,
+  .t10-night.is-light .help-note { color: #5b4a40 !important; }
+  .t10-night.is-light .t10-intro .section-label,
+  .t10-night.is-light .help-heading .section-label { color: #f15a24 !important; }
+  .t10-night.is-light .find-card { background: #fff !important; border-color: #f3e4da !important; }
+  .t10-night.is-light .find-city,
+  .t10-night.is-light .find-link { color: #f15a24 !important; }
+  .t10-night.is-light .find-place { color: #171717 !important; }
+  .t10-night.is-light .find-time { color: #6b5a50 !important; }
+  .t10-night.is-light .help-card h3 { color: #f15a24 !important; }
+  .t10-night.is-light + .t10-dawn { display: none; }
+
+
+
+  @media (max-width: 900px) {
+    .t10-facts { grid-template-columns: repeat(2, 1fr); }
+    .t10-facts .stat-item:nth-child(2) { border-right: 0 !important; }
+    .t10-facts .stat-item:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+  @media (max-width: 640px) {
+    .t10-hero-content { padding: 0 22px 96px; }
+    .t10-hero-text { font-size: 18px; }
+    .t10-facts { padding: 8px 12px 0; }
+    .t10-facts .stat-item { padding: 22px 8px; }
+    .t10-facts .stat-number { font-size: 24px; }
+    .t10-intro { padding-top: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .t10-hero-img { animation: none; transform: none; }
+  }
 </style>

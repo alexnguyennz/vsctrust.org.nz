@@ -9,7 +9,7 @@ const isHome = pathname === "/";
 ---
 <header
   id="site-header"
-  class:list={["absolute top-0 left-0 z-30 w-full transition", isTake10 ? "site-header--light bg-white/10" : isHome ? "site-header--light site-header--home" : "bg-transparent"]}
+  class:list={["absolute top-0 left-0 z-30 w-full transition", isHome || isTake10 ? "site-header--light site-header--home" : "bg-transparent"]}
   transition:animate="none"
 >
   <div
