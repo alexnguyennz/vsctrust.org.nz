@@ -4,7 +4,7 @@ import { Navigation } from "./Navigation";
 import { MobileSheet } from "./MobileSheet";
 import logo from "@/assets/img/logo/vsct-logo-new.png";
 const pathname = new URL(Astro.request.url).pathname;
-const isTake10 = pathname === "/take10/";
+const isTake10 = pathname === "/take10/" || pathname === "/take10-wellington/";
 const isHome = pathname === "/";
 ---
 <header
@@ -182,6 +182,10 @@ const isHome = pathname === "/";
   @media (max-width: 1023px) {
     #site-header.site-header--light.site-header--home {
       background: transparent !important;
+    }
+    /* white menu icon over dark hero photos */
+    #site-header.site-header--home button[aria-label="toggle mobile menu"] {
+      color: #fff;
     }
   }
 
