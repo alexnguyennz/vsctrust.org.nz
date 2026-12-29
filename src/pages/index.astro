@@ -25,146 +25,196 @@ const { Content } = await render(entry);
 
 
   <!-- HERO -->
-  <section class="relative w-full">
+  <section class="vh-hero">
+    <video
+      class="hero-video vh-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/video/hero-poster.jpg"
+      aria-label="Take 10 volunteers supporting people on a night out in Wellington"
+    >
+      <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+      <source src="/video/hero.mp4" type="video/mp4" />
+    </video>
+    <div class="vh-overlay"></div>
 
-    <div class="relative w-full overflow-hidden">
-
-      <!-- MAIN BACKGROUND VIDEO (the photo shows while the video loads) -->
-      <video
-        class="hero-video block h-[100svh] min-h-[560px] w-full object-cover"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="/video/hero-poster.jpg"
-        aria-label="Take 10 volunteers supporting people on a night out in Wellington"
-      >
-        <source src="/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/video/hero.mp4" type="video/mp4" />
-      </video>
-
-      <!-- SUBTLE DARK OVERLAY FOR TEXT CONTRAST -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"></div>
-
-      <!-- SOFT DARK SHADE AT THE TOP SO THE WHITE MENU STAYS READABLE -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/35 to-transparent"></div>
-
-      <!-- SOFT CENTER SHADE SO THE TITLE STAYS READABLE -->
-      <div class="hero-center-shade pointer-events-none absolute inset-0"></div>
-
-      <!-- MAIN CONTENT (CENTERED) -->
-      <div class="absolute inset-0 flex items-center justify-center px-6 pt-16 text-center">
-        <div class="max-w-5xl">
-
-          <h1 class="hero-title text-white">
-            Supporting people,
-            <span>strengthening communities.</span>
-          </h1>
-
-          <p class="hero-sub">Safe nights out and full lunchboxes, across Wellington and Auckland</p>
-
-          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-
-            <a
-              href="/take10/"
-              class="group inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600"
-            >
-              Take 10
-              <span class="transition-transform group-hover:translate-x-1">&rsaquo;</span>
-            </a>
-
-            <a
-              href="/dosomegood/"
-              class="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 transition hover:bg-gray-100"
-            >
-              <span class="text-sm font-semibold text-gray-900">Do Some Good</span>
-              <span class="text-sm font-semibold text-gray-800 transition-transform group-hover:translate-x-1">&rsaquo;</span>
-            </a>
-
-          </div>
-
-        </div>
+    <div class="vh-content">
+      <span class="vh-chip vh-reveal" style="--d: 0.1s"><span class="vh-dot"></span>Vulnerable Support Charitable Trust</span>
+      <h1 class="vh-title">
+        <span class="vh-line vh-reveal" style="--d: 0.25s">Safer nights.</span>
+        <span class="vh-line vh-reveal is-orange" style="--d: 0.45s">Stronger communities.</span>
+      </h1>
+      <p class="vh-sub vh-reveal" style="--d: 0.65s">
+        We support people at risk of harm through two programmes: Take 10, a free late-night safe space, and Do Some Good, bringing kai to tamariki in local schools.
+      </p>
+      <div class="vh-buttons vh-reveal" style="--d: 0.8s">
+        <a href="#our-programmes" class="vh-btn is-primary">Discover our work</a>
+        <a href="/support-us/" class="vh-btn is-ghost" rel="prefetch">Make a donation</a>
       </div>
-
-
-
     </div>
 
+    <div class="vh-cards vh-reveal" style="--d: 1s">
+      <a href="/take10/" class="vh-card" rel="prefetch">
+        <img src="/logo/take10.png" alt="" width="44" height="44" />
+        <span><strong>Take 10</strong><em>Late-night safe space</em></span>
+        <b aria-hidden="true">&rarr;</b>
+      </a>
+      <a href="/dosomegood/" class="vh-card" rel="prefetch">
+        <img src="/logo/dosomegood.png" alt="" width="44" height="44" class="is-dsg" />
+        <span><strong>Do Some Good</strong><em>Kai for tamariki</em></span>
+        <b aria-hidden="true">&rarr;</b>
+      </a>
+    </div>
   </section>
 
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap');
-
-    /* Soft dark glow behind the centered title */
-    /* Brighter, warmer look for the night-time video */
-    .hero-video {
-      filter: brightness(1.18) saturate(1.08) contrast(0.96);
+    .vh-hero {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: 100svh;
+      overflow: hidden;
+      background: #120c08;
     }
-
-    .hero-center-shade {
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.26) 0%, rgba(0, 0, 0, 0.06) 45%, transparent 70%);
+    .vh-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(1.16) saturate(1.09) contrast(0.97);
+      transform: scale(1.06);
+      animation: vh-zoom 20s ease-out forwards;
     }
-
-    /* "Supporting people, strengthening communities." */
-    .hero-title {
-      margin: 0;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(2.4rem, 5.6vw, 5rem);
-      line-height: 1.02;
-      letter-spacing: 0.01em;
-      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+    @keyframes vh-zoom { to { transform: scale(1); } }
+    .vh-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(10, 6, 4, 0.48) 0%, rgba(10, 6, 4, 0) 20%),
+        linear-gradient(to top, rgba(10, 6, 4, 0.82) 0%, rgba(10, 6, 4, 0.5) 40%, rgba(10, 6, 4, 0.08) 72%),
+        radial-gradient(ellipse 75% 65% at 0% 75%, rgba(10, 6, 4, 0.48), rgba(10, 6, 4, 0) 72%),
+        radial-gradient(ellipse at 10% 95%, rgba(241, 90, 36, 0.3), rgba(241, 90, 36, 0) 55%);
     }
-
-    .hero-title span {
-      display: block;
-      font-style: italic;
+    .vh-content {
+      position: relative;
+      width: 100%;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 40px 96px;
+      color: #fff;
     }
-
-    /* "Working together for a better tomorrow" */
-    .hero-sub {
-      margin: 16px 0 0;
-      font-size: 0.95rem;
-      letter-spacing: 0.02em;
-      color: rgba(255, 255, 255, 0.88);
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+    .vh-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px 9px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      background: rgba(10, 6, 4, 0.35);
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+      font-weight: 600;
     }
-
-    .hero-tagline p,
-    .hero-quote p {
-      margin: 0;
+    .vh-dot { position: relative; width: 10px; height: 10px; border-radius: 999px; background: #f15a24; }
+    .vh-dot::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border: 2px solid #f15a24;
+      border-radius: 999px;
+      animation: vh-pulse 1.8s ease-out infinite;
     }
-
-    /* Safer nights / Stronger communities / Brighter tomorrows (bottom left)
-       Same style as "Small actions, big change." */
-    .hero-tagline {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: 1.25rem;
-      line-height: 1.15;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+    @keyframes vh-pulse { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+    .vh-title {
+      margin: 22px 0 0;
+      font-size: clamp(44px, 7vw, 104px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.035em;
+      color: #fff;
     }
-
-    /* "Small actions, big change." (bottom right) */
-    .hero-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      font-size: 1.25rem;
-      line-height: 1.15;
-      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+    .vh-line { display: block; text-shadow: 0 4px 34px rgba(0, 0, 0, 0.45); }
+    .vh-line.is-orange {
+      color: #ff7a3d;
+      text-shadow: 0 0 50px rgba(241, 90, 36, 0.55);
     }
+    .vh-sub {
+      margin: 24px 0 0;
+      max-width: 34rem;
+      font-size: 19px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+    }
+    .vh-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .vh-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .vh-btn:hover { transform: translateY(-2px); text-decoration: none; }
+    .vh-btn.is-primary { background: #f15a24; color: #fff; box-shadow: 0 10px 30px rgba(241, 90, 36, 0.45); }
+    .vh-btn.is-ghost { border: 1.5px solid rgba(255, 255, 255, 0.6); color: #fff; }
+    .vh-btn.is-ghost:hover { background: rgba(255, 255, 255, 0.1); }
 
-    @media (min-width: 640px) {
-      .hero-tagline {
-        font-size: 1.45rem;
-      }
+    .vh-cards {
+      position: absolute;
+      right: 40px;
+      bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 300px;
+    }
+    .vh-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .vh-card:hover { background: rgba(255, 255, 255, 0.22); transform: translateX(-4px); text-decoration: none; }
+    .vh-card img { width: 44px; height: 44px; border-radius: 999px; object-fit: contain; }
+    .vh-card img.is-dsg { padding: 4px; background: #fff; }
+    .vh-card span { flex: 1; display: flex; flex-direction: column; }
+    .vh-card strong { font-size: 16px; font-weight: 700; color: #fff; }
+    .vh-card em { font-style: normal; font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+    .vh-card b { font-size: 18px; color: #fff; }
 
-      .hero-quote {
-        font-size: 1.45rem;
-      }
+    /* entrance animation */
+    .vh-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: vh-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes vh-in { to { opacity: 1; transform: none; } }
+
+    @media (max-width: 1023px) {
+      .vh-cards { display: none; }
+    }
+    @media (max-width: 640px) {
+      .vh-content { padding: 0 22px 72px; }
+      .vh-sub { font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vh-video { animation: none; transform: none; }
+      .vh-reveal { animation: none; opacity: 1; transform: none; }
     }
   </style>
 
